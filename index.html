@@ -2084,8 +2084,8 @@ function closeFlightModal(){document.getElementById('flightModal').style.display
 function flightBody(html){document.getElementById('flightModalBody').innerHTML=html;}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
 function fmtMins(m){if(m==null)return '';m=Math.round(m);if(m<=0)return '0 min';var h=Math.floor(m/60),r=m%60;return h>0?(h+' hr'+(r?', '+r+' min':'')):r+' min';}
-function fmtTime(iso,tz){if(!iso)return '–';try{return new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz||undefined}).format(new Date(iso));}catch(e){return iso;}}
-function fmtDay(iso,tz){if(!iso)return '';try{return new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:tz||undefined}).format(new Date(iso));}catch(e){return '';}}
+function fmtTime(iso){if(!iso)return '–';var m=String(iso).match(/T(\d{2}):(\d{2})/);if(!m)return iso;var h=parseInt(m[1],10),min=m[2];var ap=h>=12?'PM':'AM';var h12=h%12;if(h12===0)h12=12;return h12+':'+min+' '+ap;}
+function fmtDay(iso){if(!iso)return '';var m=String(iso).match(/^(\d{4})-(\d{2})-(\d{2})/);if(!m)return '';var d=new Date(parseInt(m[1],10),parseInt(m[2],10)-1,parseInt(m[3],10));var days=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],mons=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];return days[d.getDay()]+', '+mons[d.getMonth()]+' '+d.getDate();}
 function cityOf(iata,fallback){var a=AIRPORT_INFO[iata];return a?a[2]:(fallback||iata);}
 function flightStatusLabel(f){
   var s=f.flight_status;
@@ -2094,7 +2094,7 @@ function flightStatusLabel(f){
   if(s==='cancelled')return{t:'Cancelled',c:'bad'};
   if(s==='diverted')return{t:'Diverted',c:'bad'};
   if(s==='incident')return{t:'Incident',c:'bad'};
-  return{t:'Scheduled',c:''};
+  var dd2=(f.departure&&f.departure.delay)||0;return dd2>0?{t:'Scheduled – Delayed',c:'late'}:{t:'Scheduled',c:''};
 }
 function renderFlightMsg(msg){flightBody('<div class="flight-loading">'+esc(msg)+'</div>');}
 function renderFlightStatus(f){
@@ -2118,7 +2118,7 @@ function renderFlightStatus(f){
   h+='<div class="flight-row"><div class="k">Arrived<small>'+(arrDelay>0?('Late '+fmtMins(arrDelay)):(arrDelay<0?('Early '+fmtMins(-arrDelay)):'On time'))+'</small></div><div class="v"><span class="'+(arrDelay>0?'late':'')+'">'+fmtTime(arrTime,arr.timezone)+'</span><small>'+fmtDay(arrTime,arr.timezone)+'</small></div></div>';
   if(dur){h+='<div class="flight-row"><div class="k">Duration</div><div class="v">'+dur+'</div></div>';}
   h+='<a class="flight-link" href="https://flightaware.com/live/flight/'+encodeURIComponent(code)+'" target="_blank" rel="noopener">Track live on FlightAware ↗</a>';
-  h+='<div class="flight-note">Live flight data by AviationStack. Times shown in local airport time.</div>';
+  h+='<div class="flight-note">Live flight data by AviationStack. Times are local airport times. Free flight data can lag the real status — check with the airline for the latest.</div>';
   h+='</div>';
   flightBody(h);
   if(AIRPORT_INFO[dep.iata]&&AIRPORT_INFO[arr.iata]){initFlightMap(f);}
@@ -2152,47 +2152,32 @@ function initFlightMap(f){
     setTimeout(function(){map.invalidateSize();},120);
   });
 }
-function resolveFlightIata(raw,airline){
-  var m=raw.match(/^([A-Z]+)([0-9]+)$/);
-  if(!m)return raw;
-  var letters=m[1],digits=m[2];
-  var byName=AIRLINE_IATA[(airline||'').toLowerCase()];
-  if(byName)return byName+digits;
-  if(letters.length===2)return letters+digits;
-  if(letters==='G')return 'G4'+digits;
-  return letters+digits;
-}
 function checkFlightStatus(){
-  var raw=(document.getElementById('flightNumber').value||'').toUpperCase().replace(/[\s\-]/g,'');
-  var airline=(document.getElementById('airline').value||'').trim();
+  var flight=(document.getElementById('flightNumber').value||'').toUpperCase().replace(/[\s\-]/g,'');
   var date=(document.getElementById('cDate').value||'');
-  if(!raw){openFlightModal();renderFlightMsg('Type your flight number first — for example G421 or UA1234.');return;}
-  var flight='';
-  if(/^[0-9]{1,4}$/.test(raw)){
-    var byName=AIRLINE_IATA[airline.toLowerCase()];
-    if(!byName){openFlightModal();renderFlightMsg('Add the airline code to the number — for example G421 for Allegiant, or type the airline name above.');return;}
-    flight=byName+raw;
-  }else if(/^[A-Z]{1,2}[0-9]{1,4}$/.test(raw)){
-    flight=resolveFlightIata(raw,airline);
-  }else{openFlightModal();renderFlightMsg('That flight number doesn’t look right. Use the airline code plus the number, for example G421.');return;}
-  if(!date){var t=new Date();date=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+  if(!flight){openFlightModal();renderFlightMsg('Type your flight number first — for example G421 or UA1234.');return;}
+  if(!/^[A-Z]{1,2}[0-9]{1,4}$/.test(flight)){openFlightModal();renderFlightMsg('That flight number doesn’t look right. Use the airline code plus the number, for example G421.');return;}
+  var t=new Date();var todayStr=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+  if(!date){date=todayStr;}
+  if(date!==todayStr){openFlightModal();renderFlightMsg('This flight isn’t operating yet — check again on the day of travel.');return;}
   if(new URLSearchParams(location.search).get('demoflight')==='1'){openFlightModal();renderFlightStatus(DEMO_G421);return;}
   if(!AVIATIONSTACK_KEY){openFlightModal();renderFlightMsg('Flight tracking isn’t connected yet. Add your free AviationStack key to turn it on — free, 100 checks a month, no card needed.');return;}
   var key=flight+'|'+date;
   if(flightCache[key]){openFlightModal();renderFlightStatus(flightCache[key]);return;}
   openFlightModal();flightBody('<div class="flight-loading">Checking '+esc(flight)+'…</div>');
-  fetch('https://api.aviationstack.com/v1/flights?access_key='+encodeURIComponent(AVIATIONSTACK_KEY)+'&flight_iata='+flight+'&flight_date='+date+'&limit=1')
+  fetch('https://api.aviationstack.com/v1/flights?access_key='+encodeURIComponent(AVIATIONSTACK_KEY)+'&flight_iata='+flight+'&limit=1')
     .then(function(r){return r.json();})
     .then(function(j){
       if(j.error){
         if(j.error.code===101){renderFlightMsg('The flight tracker key isn’t valid. Check the AviationStack key and try again.');}
         else if(j.error.code===104){renderFlightMsg('This month’s free flight checks are used up (100 a month). It resets next month.');}
-        else if(j.error.code===105){renderFlightMsg('That lookup isn’t covered by the free plan. Try again on the day of travel.');}
+        else if(j.error.code===105||j.error.code==='function_access_restricted'){renderFlightMsg('That lookup isn’t covered by the free plan. Try again on the day of travel.');}
         else{renderFlightMsg('The flight tracker had a problem. Try again in a moment.');}
         return;
       }
       var f=(j.data&&j.data[0])||null;
-      if(!f){renderFlightMsg('No live info for '+flight+' on '+date+'. If the flight is in the future, check again on the day of travel.');return;}
+      if(!f){renderFlightMsg('No live info for '+flight+' today. Check the flight number and try again.');return;}
+      if(f.flight_date&&f.flight_date!==date){renderFlightMsg('No live info for '+flight+' today. If the flight doesn’t operate today, check again on its travel day.');return;}
       flightCache[key]=f;
       renderFlightStatus(f);
     })
