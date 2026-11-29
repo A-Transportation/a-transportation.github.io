@@ -961,6 +961,8 @@ input,select {
 
   <label>Flight Number</label>
   <input id="flightNumber" placeholder="Example: UA1234">
+  <button type="button" class="gold" id="flightCheckBtn" style="width:100%;margin-top:10px;" onclick="checkFlightStatus()">Check flight status ✈</button>
+  <p class="muted" style="font-size:12px;margin:6px 0 0;">See live status, delays and gates for your flight.</p>
 </div>
 
 <div class="field">
@@ -2033,7 +2035,157 @@ window.location.href = "Thank-you.html";
   .tile-art { height: 300px !important; }
 }
 </style>
+<style>
+/* Flight status popup */
+.flight-modal{position:fixed;inset:0;background:rgba(0,0,0,.82);z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding:18px 14px;overflow-y:auto;}
+.flight-card{position:relative;width:100%;max-width:520px;background:#141414;border:1px solid #2a2a2a;border-radius:16px;overflow:hidden;color:#f2f2f2;text-align:left;}
+.flight-close{position:absolute;top:10px;right:10px;z-index:5;width:34px;height:34px;border-radius:50%;border:1px solid #444;background:#000;color:#fff;font-size:16px;cursor:pointer;}
+.flight-map{height:210px;width:100%;background:#222;}
+.flight-body{padding:18px 18px 20px;}
+.flight-num{font-size:26px;font-weight:800;letter-spacing:1px;}
+.flight-airline{font-size:17px;font-weight:700;margin-top:2px;}
+.flight-status{font-size:16px;font-weight:700;text-align:right;}
+.flight-status .late{color:#f5a623;}
+.flight-status .ok{color:#4caf50;}
+.flight-status .bad{color:#e5484d;}
+.flight-route{display:flex;align-items:center;justify-content:space-between;margin:16px 0 4px;}
+.flight-route .city{font-size:15px;color:#bbb;}
+.flight-route .code{font-size:34px;font-weight:800;}
+.flight-route .plane{font-size:22px;color:var(--gold);}
+.flight-gates{display:flex;justify-content:space-between;color:#bbb;font-size:14px;margin-bottom:14px;}
+.flight-row{display:flex;justify-content:space-between;padding:12px 0;border-top:1px solid #2a2a2a;}
+.flight-row .k{font-size:16px;font-weight:700;}
+.flight-row .k small{display:block;font-weight:400;color:#999;font-size:13px;margin-top:2px;}
+.flight-row .v{font-size:16px;font-weight:700;text-align:right;}
+.flight-row .v small{display:block;font-weight:400;color:#999;font-size:13px;margin-top:2px;}
+.flight-row .v .late{color:#f5a623;}
+.flight-note{font-size:13px;color:#999;margin-top:14px;line-height:1.5;}
+.flight-link{display:inline-block;margin-top:12px;color:var(--gold);font-size:14px;text-decoration:none;}
+.flight-loading{text-align:center;padding:34px 10px;color:#bbb;font-size:15px;line-height:1.6;}
+</style>
 <a class="wa-float" href="https://wa.me/13235532021?text=Hi%20A%20Transportation%2C%20I%27d%20like%20to%20request%20availability." target="_blank" rel="noopener" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12c0 1.82.5 3.52 1.36 5L2 22l5.2-1.36C8.68 21.5 10.3 22 12 22c5.52 0 10-4.48 10-10S17.52 2 12 2zm0 18c-1.58 0-3.06-.44-4.33-1.2l-.31-.19-3.08.81.82-3.01-.2-.31C4.44 15.06 4 13.58 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8zm4.4-5.87c-.24-.12-1.44-.71-1.66-.79-.22-.08-.38-.12-.54.12-.16.24-.62.79-.76.95-.14.16-.28.18-.52.06-.24-.12-1.02-.38-1.94-1.2-.72-.64-1.2-1.43-1.34-1.67-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.39-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.86.84-.86 2.05s.88 2.38 1 2.54c.12.16 1.73 2.64 4.19 3.7.59.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.44-.59 1.64-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28z"/></svg></a>
 
+<div id="flightModal" class="flight-modal" style="display:none;" role="dialog" aria-modal="true" onclick="if(event.target===this)closeFlightModal()">
+  <div class="flight-card">
+    <button class="flight-close" onclick="closeFlightModal()" aria-label="Close">✕</button>
+    <div id="flightModalBody"></div>
+  </div>
+</div>
+<script>
+/* ---- Flight status popup (AviationStack, free tier) ---- */
+var AVIATIONSTACK_KEY = ""; /* Free key from aviationstack.com/signup/free ($0, 100 checks a month). Paste it between the quotes to turn live lookup on. */
+var AIRLINE_IATA = {"allegiant air":"G4","allegiant":"G4","united airlines":"UA","united":"UA","american airlines":"AA","american":"AA","delta air lines":"DL","delta":"DL","southwest airlines":"WN","southwest":"WN","alaska airlines":"AS","alaska":"AS","jetblue":"B6","jetblue airways":"B6","spirit airlines":"NK","spirit":"NK","frontier airlines":"F9","frontier":"F9","hawaiian airlines":"HA","hawaiian":"HA","air canada":"AC","british airways":"BA","lufthansa":"LH","air france":"AF","emirates":"EK","qatar airways":"QR","turkish airlines":"TK","aeromexico":"AM","volaris":"Y4","vivaaerobus":"VB"};
+var AIRPORT_INFO = {"LAS":[36.0840,-115.1537,"Las Vegas"],"SCK":[37.8933,-121.2383,"Stockton"],"LAX":[33.9416,-118.4085,"Los Angeles"],"SFO":[37.6213,-122.3790,"San Francisco"],"SNA":[33.6757,-117.8682,"Orange County"],"LGB":[33.8177,-118.1516,"Long Beach"],"BUR":[34.2007,-118.3585,"Burbank"],"VNY":[34.2098,-118.4900,"Van Nuys"],"SAN":[32.7338,-117.1933,"San Diego"],"OAK":[37.7126,-122.2197,"Oakland"],"SJC":[37.3639,-121.9289,"San Jose"],"SMF":[38.6954,-121.5908,"Sacramento"],"PSP":[33.8297,-116.5067,"Palm Springs"],"JFK":[40.6413,-73.7781,"New York"],"EWR":[40.6895,-74.1745,"Newark"],"LGA":[40.7769,-73.8740,"New York"],"MIA":[25.7959,-80.2870,"Miami"],"FLL":[26.0726,-80.1527,"Fort Lauderdale"],"ATL":[33.6407,-84.4277,"Atlanta"],"ORD":[41.9742,-87.9073,"Chicago"],"DFW":[32.8998,-97.0403,"Dallas"],"DEN":[39.8561,-104.6737,"Denver"],"SEA":[47.4502,-122.3088,"Seattle"],"PHX":[33.4373,-112.0078,"Phoenix"],"SLC":[40.7899,-111.9791,"Salt Lake City"],"PDX":[45.5898,-122.5951,"Portland"],"BOS":[42.3656,-71.0096,"Boston"],"IAD":[38.9531,-77.4565,"Washington"],"DCA":[38.8512,-77.0402,"Washington"],"CLT":[35.2144,-80.9473,"Charlotte"],"DTW":[42.2124,-83.3534,"Detroit"],"MSP":[44.8848,-93.2223,"Minneapolis"],"IAH":[29.9902,-95.3368,"Houston"],"BWI":[39.1753,-76.6684,"Baltimore"],"MDW":[41.7868,-87.7522,"Chicago"]};
+/* Demo flight (real G421, Las Vegas → Stockton, Sat Nov 28 2026). Shown only when the page is opened with ?demoflight=1 */
+var DEMO_G421 = {flight_date:"2026-11-28",flight_status:"landed",airline:{name:"Allegiant Air",iata:"G4"},flight:{number:"421",iata:"G421"},departure:{airport:"Harry Reid International Airport",iata:"LAS",timezone:"America/Los_Angeles",terminal:"1",gate:"A7",scheduled:"2026-11-28T13:03:00-08:00",estimated:"2026-11-28T14:33:00-08:00",actual:"2026-11-28T14:33:00-08:00",delay:90},arrival:{airport:"Stockton Metropolitan Airport",iata:"SCK",timezone:"America/Los_Angeles",terminal:null,gate:"1",scheduled:"2026-11-28T14:27:00-08:00",estimated:"2026-11-28T15:52:00-08:00",actual:"2026-11-28T15:52:00-08:00",delay:85},live:null};
+var flightCache = {};
+function openFlightModal(){document.getElementById('flightModal').style.display='flex';document.body.style.overflow='hidden';}
+function closeFlightModal(){document.getElementById('flightModal').style.display='none';document.body.style.overflow='';}
+function flightBody(html){document.getElementById('flightModalBody').innerHTML=html;}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function fmtMins(m){if(m==null)return '';m=Math.round(m);if(m<=0)return '0 min';var h=Math.floor(m/60),r=m%60;return h>0?(h+' hr'+(r?', '+r+' min':'')):r+' min';}
+function fmtTime(iso,tz){if(!iso)return '–';try{return new Intl.DateTimeFormat('en-US',{hour:'numeric',minute:'2-digit',timeZone:tz||undefined}).format(new Date(iso));}catch(e){return iso;}}
+function fmtDay(iso,tz){if(!iso)return '';try{return new Intl.DateTimeFormat('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:tz||undefined}).format(new Date(iso));}catch(e){return '';}}
+function cityOf(iata,fallback){var a=AIRPORT_INFO[iata];return a?a[2]:(fallback||iata);}
+function flightStatusLabel(f){
+  var s=f.flight_status;
+  if(s==='landed'){var d=(f.arrival&&f.arrival.delay)||0;return d>0?{t:'Arrived – Late',c:'late'}:{t:'Arrived – On time',c:'ok'};}
+  if(s==='active'){var dd=(f.departure&&f.departure.delay)||0;return dd>0?{t:'En route – Delayed',c:'late'}:{t:'En route',c:'ok'};}
+  if(s==='cancelled')return{t:'Cancelled',c:'bad'};
+  if(s==='diverted')return{t:'Diverted',c:'bad'};
+  if(s==='incident')return{t:'Incident',c:'bad'};
+  return{t:'Scheduled',c:''};
+}
+function renderFlightMsg(msg){flightBody('<div class="flight-loading">'+esc(msg)+'</div>');}
+function renderFlightStatus(f){
+  var dep=f.departure||{},arr=f.arrival||{};
+  var st=flightStatusLabel(f);
+  var depTime=dep.actual||dep.estimated||dep.scheduled, arrTime=arr.actual||arr.estimated||arr.scheduled;
+  var depDelay=dep.delay||0, arrDelay=arr.delay||0;
+  var dur='';
+  if(dep.scheduled&&arr.scheduled){dur=fmtMins((new Date(arr.scheduled)-new Date(dep.scheduled))/60000);}
+  var code=(f.flight&&f.flight.iata)||'';
+  var h='';
+  h+='<div class="flight-body" style="padding-bottom:0;"><div class="flight-num">'+esc(code)+'</div></div>';
+  h+='<div class="flight-body" style="padding-top:6px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div class="flight-airline">'+esc((f.airline&&f.airline.name)||'')+'<br><span style="color:#999;font-weight:400;font-size:14px;">'+esc(code)+'</span></div><div class="flight-status">Status<br><span class="'+st.c+'">'+st.t+'</span></div></div></div>';
+  if(AIRPORT_INFO[dep.iata]&&AIRPORT_INFO[arr.iata]){h+='<div id="flightMap" class="flight-map"></div>';}
+  h+='<div class="flight-body" style="padding-top:6px;">';
+  h+='<div class="flight-route"><div><div class="city">'+esc(cityOf(dep.iata,dep.airport))+'</div><div class="code">'+esc(dep.iata||'')+'</div></div><div class="plane">✈</div><div style="text-align:right;"><div class="city">'+esc(cityOf(arr.iata,arr.airport))+'</div><div class="code">'+esc(arr.iata||'')+'</div></div></div>';
+  h+='<div class="flight-gates"><span>'+(dep.terminal?('Terminal '+esc(dep.terminal)):'')+(dep.gate?(dep.terminal?' · ':'')+'Gate '+esc(dep.gate):'')+'</span><span>'+(arr.terminal?('Terminal '+esc(arr.terminal)):'')+(arr.gate?(arr.terminal?' · ':'')+'Gate '+esc(arr.gate):'')+'</span></div>';
+  h+='<div class="flight-row"><div class="k">Departed<small>'+(depDelay>0?('Delayed '+fmtMins(depDelay)):(depDelay<0?('Early '+fmtMins(-depDelay)):'On time'))+'</small></div><div class="v">'+fmtTime(depTime,dep.timezone)+'<small>'+fmtDay(depTime,dep.timezone)+'</small></div></div>';
+  h+='<div class="flight-row"><div class="k">Arrived<small>'+(arrDelay>0?('Late '+fmtMins(arrDelay)):(arrDelay<0?('Early '+fmtMins(-arrDelay)):'On time'))+'</small></div><div class="v"><span class="'+(arrDelay>0?'late':'')+'">'+fmtTime(arrTime,arr.timezone)+'</span><small>'+fmtDay(arrTime,arr.timezone)+'</small></div></div>';
+  if(dur){h+='<div class="flight-row"><div class="k">Duration</div><div class="v">'+dur+'</div></div>';}
+  h+='<a class="flight-link" href="https://flightaware.com/live/flight/'+encodeURIComponent(code)+'" target="_blank" rel="noopener">Track live on FlightAware ↗</a>';
+  h+='<div class="flight-note">Live flight data by AviationStack. Times shown in local airport time.</div>';
+  h+='</div>';
+  flightBody(h);
+  if(AIRPORT_INFO[dep.iata]&&AIRPORT_INFO[arr.iata]){initFlightMap(f);}
+}
+var leafletLoading=false;
+function ensureLeaflet(cb){
+  if(window.L){cb();return;}
+  if(leafletLoading){var t=setInterval(function(){if(window.L){clearInterval(t);cb();}},300);return;}
+  leafletLoading=true;
+  var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
+  var s=document.createElement('script');s.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';s.onload=function(){cb();};s.onerror=function(){cb();};document.head.appendChild(s);
+}
+function initFlightMap(f){
+  var dep=f.departure||{},arr=f.arrival||{};
+  var a=AIRPORT_INFO[dep.iata],b=AIRPORT_INFO[arr.iata];
+  if(!a||!b)return;
+  ensureLeaflet(function(){
+    if(!window.L)return;
+    var el=document.getElementById('flightMap');if(!el)return;
+    var map=L.map(el,{zoomControl:false,scrollWheelZoom:false});
+    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:10,attribution:'© OpenStreetMap contributors'}).addTo(map);
+    var p1=[a[0],a[1]],p2=[b[0],b[1]];
+    L.polyline([p1,p2],{color:'#e8bb75',weight:3}).addTo(map);
+    L.circleMarker(p1,{radius:5,color:'#e8bb75',fillColor:'#e8bb75',fillOpacity:1}).addTo(map);
+    L.circleMarker(p2,{radius:5,color:'#e8bb75',fillColor:'#e8bb75',fillOpacity:1}).addTo(map);
+    if(f.live&&f.live.latitude&&f.live.longitude){
+      var plane=L.divIcon({className:'',html:'<div style="font-size:20px;">✈️</div>',iconSize:[24,24],iconAnchor:[12,12]});
+      L.marker([f.live.latitude,f.live.longitude],{icon:plane}).addTo(map);
+    }
+    map.fitBounds([p1,p2],{padding:[30,30]});
+    setTimeout(function(){map.invalidateSize();},120);
+  });
+}
+function checkFlightStatus(){
+  var flight=(document.getElementById('flightNumber').value||'').toUpperCase().replace(/[\s\-]/g,'');
+  var airline=(document.getElementById('airline').value||'').trim();
+  var date=(document.getElementById('cDate').value||'');
+  if(!flight){openFlightModal();renderFlightMsg('Type your flight number first — for example G421 or UA1234.');return;}
+  if(!/^[A-Z]{2}[0-9]{1,4}$/.test(flight)){
+    if(/^[0-9]{1,4}$/.test(flight)){
+      var code=AIRLINE_IATA[airline.toLowerCase()];
+      if(code){flight=code+flight;}
+    }
+  }
+  if(!/^[A-Z]{2}[0-9]{1,4}$/.test(flight)){openFlightModal();renderFlightMsg('That flight number doesn’t look right. Use the airline code plus the number, for example G421.');return;}
+  if(!date){var t=new Date();date=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+  if(new URLSearchParams(location.search).get('demoflight')==='1'){openFlightModal();renderFlightStatus(DEMO_G421);return;}
+  if(!AVIATIONSTACK_KEY){openFlightModal();renderFlightMsg('Flight tracking isn’t connected yet. Add your free AviationStack key to turn it on — free, 100 checks a month, no card needed.');return;}
+  var key=flight+'|'+date;
+  if(flightCache[key]){openFlightModal();renderFlightStatus(flightCache[key]);return;}
+  openFlightModal();flightBody('<div class="flight-loading">Checking '+esc(flight)+'…</div>');
+  fetch('https://api.aviationstack.com/v1/flights?access_key='+encodeURIComponent(AVIATIONSTACK_KEY)+'&flight_iata='+flight+'&flight_date='+date+'&limit=1')
+    .then(function(r){return r.json();})
+    .then(function(j){
+      if(j.error){
+        if(j.error.code===101){renderFlightMsg('The flight tracker key isn’t valid. Check the AviationStack key and try again.');}
+        else if(j.error.code===104){renderFlightMsg('This month’s free flight checks are used up (100 a month). It resets next month.');}
+        else if(j.error.code===105){renderFlightMsg('That lookup isn’t covered by the free plan. Try again on the day of travel.');}
+        else{renderFlightMsg('The flight tracker had a problem. Try again in a moment.');}
+        return;
+      }
+      var f=(j.data&&j.data[0])||null;
+      if(!f){renderFlightMsg('No live info for '+flight+' on '+date+'. If the flight is in the future, check again on the day of travel.');return;}
+      flightCache[key]=f;
+      renderFlightStatus(f);
+    })
+    .catch(function(){renderFlightMsg('Couldn’t reach the flight tracker right now. Check your connection and try again.');});
+}
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.getElementById('flightModal');if(m&&m.style.display==='flex')closeFlightModal();}});
+</script>
 </body>
 </html>
