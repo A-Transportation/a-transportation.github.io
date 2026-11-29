@@ -2108,10 +2108,12 @@ function renderFlightStatus(f){
   var h='';
   h+='<div class="flight-body" style="padding-bottom:0;"><div class="flight-num">'+esc(code)+'</div></div>';
   h+='<div class="flight-body" style="padding-top:6px;"><div style="display:flex;justify-content:space-between;align-items:flex-start;"><div class="flight-airline">'+esc((f.airline&&f.airline.name)||'')+'<br><span style="color:#999;font-weight:400;font-size:14px;">'+esc(code)+'</span></div><div class="flight-status">Status<br><span class="'+st.c+'">'+st.t+'</span></div></div></div>';
-  if(AIRPORT_INFO[dep.iata]&&AIRPORT_INFO[arr.iata]){h+='<div id="flightMap" class="flight-map"></div>';}
+  if(AIRPORT_INFO[dep.iata]&&AIRPORT_INFO[arr.iata]){h+='<div id="flightMap" class="flight-map"><div style="display:flex;align-items:center;justify-content:center;height:100%;color:#999;font-size:13px;">Loading map…</div></div>';}
   h+='<div class="flight-body" style="padding-top:6px;">';
   h+='<div class="flight-route"><div><div class="city">'+esc(cityOf(dep.iata,dep.airport))+'</div><div class="code">'+esc(dep.iata||'')+'</div></div><div class="plane">✈</div><div style="text-align:right;"><div class="city">'+esc(cityOf(arr.iata,arr.airport))+'</div><div class="code">'+esc(arr.iata||'')+'</div></div></div>';
-  h+='<div class="flight-gates"><span>'+(dep.terminal?('Terminal '+esc(dep.terminal)):'')+(dep.gate?(dep.terminal?' · ':'')+'Gate '+esc(dep.gate):'')+'</span><span>'+(arr.terminal?('Terminal '+esc(arr.terminal)):'')+(arr.gate?(arr.terminal?' · ':'')+'Gate '+esc(arr.gate):'')+'</span></div>';
+  var depGate=(dep.terminal?('Terminal '+esc(dep.terminal)):'')+(dep.gate?(dep.terminal?' · ':'')+'Gate '+esc(dep.gate):'');
+  var arrGate=(arr.terminal?('Terminal '+esc(arr.terminal)):'')+(arr.gate?(arr.terminal?' · ':'')+'Gate '+esc(arr.gate):'');
+  h+='<div class="flight-gates"><span>'+(depGate?('Dep. '+depGate):'')+'</span><span>'+(arrGate?('Arr. '+arrGate):'')+'</span></div>';
   h+='<div class="flight-row"><div class="k">Departed<small>'+(depDelay>0?('Delayed '+fmtMins(depDelay)):(depDelay<0?('Early '+fmtMins(-depDelay)):'On time'))+'</small></div><div class="v">'+fmtTime(depTime,dep.timezone)+'<small>'+fmtDay(depTime,dep.timezone)+'</small></div></div>';
   h+='<div class="flight-row"><div class="k">Arrived<small>'+(arrDelay>0?('Late '+fmtMins(arrDelay)):(arrDelay<0?('Early '+fmtMins(-arrDelay)):'On time'))+'</small></div><div class="v"><span class="'+(arrDelay>0?'late':'')+'">'+fmtTime(arrTime,arr.timezone)+'</span><small>'+fmtDay(arrTime,arr.timezone)+'</small></div></div>';
   if(dur){h+='<div class="flight-row"><div class="k">Duration</div><div class="v">'+dur+'</div></div>';}
@@ -2150,18 +2152,29 @@ function initFlightMap(f){
     setTimeout(function(){map.invalidateSize();},120);
   });
 }
+function resolveFlightIata(raw,airline){
+  var m=raw.match(/^([A-Z]+)([0-9]+)$/);
+  if(!m)return raw;
+  var letters=m[1],digits=m[2];
+  var byName=AIRLINE_IATA[(airline||'').toLowerCase()];
+  if(byName)return byName+digits;
+  if(letters.length===2)return letters+digits;
+  if(letters==='G')return 'G4'+digits;
+  return letters+digits;
+}
 function checkFlightStatus(){
-  var flight=(document.getElementById('flightNumber').value||'').toUpperCase().replace(/[\s\-]/g,'');
+  var raw=(document.getElementById('flightNumber').value||'').toUpperCase().replace(/[\s\-]/g,'');
   var airline=(document.getElementById('airline').value||'').trim();
   var date=(document.getElementById('cDate').value||'');
-  if(!flight){openFlightModal();renderFlightMsg('Type your flight number first — for example G421 or UA1234.');return;}
-  if(!/^[A-Z]{2}[0-9]{1,4}$/.test(flight)){
-    if(/^[0-9]{1,4}$/.test(flight)){
-      var code=AIRLINE_IATA[airline.toLowerCase()];
-      if(code){flight=code+flight;}
-    }
-  }
-  if(!/^[A-Z]{2}[0-9]{1,4}$/.test(flight)){openFlightModal();renderFlightMsg('That flight number doesn’t look right. Use the airline code plus the number, for example G421.');return;}
+  if(!raw){openFlightModal();renderFlightMsg('Type your flight number first — for example G421 or UA1234.');return;}
+  var flight='';
+  if(/^[0-9]{1,4}$/.test(raw)){
+    var byName=AIRLINE_IATA[airline.toLowerCase()];
+    if(!byName){openFlightModal();renderFlightMsg('Add the airline code to the number — for example G421 for Allegiant, or type the airline name above.');return;}
+    flight=byName+raw;
+  }else if(/^[A-Z]{1,2}[0-9]{1,4}$/.test(raw)){
+    flight=resolveFlightIata(raw,airline);
+  }else{openFlightModal();renderFlightMsg('That flight number doesn’t look right. Use the airline code plus the number, for example G421.');return;}
   if(!date){var t=new Date();date=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
   if(new URLSearchParams(location.search).get('demoflight')==='1'){openFlightModal();renderFlightStatus(DEMO_G421);return;}
   if(!AVIATIONSTACK_KEY){openFlightModal();renderFlightMsg('Flight tracking isn’t connected yet. Add your free AviationStack key to turn it on — free, 100 checks a month, no card needed.');return;}
