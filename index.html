@@ -2159,7 +2159,10 @@ function checkFlightStatus(){
   if(!/^[A-Z]{1,2}[0-9]{1,4}$/.test(flight)){openFlightModal();renderFlightMsg('That flight number doesn’t look right. Use the airline code plus the number, for example G421.');return;}
   var t=new Date();var todayStr=t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
   if(!date){date=todayStr;}
-  if(date!==todayStr){openFlightModal();renderFlightMsg('This flight isn’t operating yet — check again on the day of travel.');return;}
+  if(date!==todayStr){
+    if(date<todayStr){openFlightModal();renderFlightMsg('That date has already passed — change the date to today to check the flight.');return;}
+    openFlightModal();renderFlightMsg('This flight isn’t operating yet — check again on the day of travel.');return;
+  }
   if(new URLSearchParams(location.search).get('demoflight')==='1'){openFlightModal();renderFlightStatus(DEMO_G421);return;}
   if(!AVIATIONSTACK_KEY){openFlightModal();renderFlightMsg('Flight tracking isn’t connected yet. Add your free AviationStack key to turn it on — free, 100 checks a month, no card needed.');return;}
   var key=flight+'|'+date;
