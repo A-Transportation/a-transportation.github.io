@@ -916,6 +916,24 @@ input,select {
     <button class="gold" onclick="showScreen('chauffeur')">Book a Chauffeur →</button>
   </div>
 </div>
+
+<div class="vehicle">
+  <div class="vehicle-art">
+    <img src="phantom-gallery/phantom-front-threequarter.jpg" alt="Rolls-Royce Phantom">
+  </div>
+  <div class="vehicle-info">
+    <h3>Rolls-Royce Phantom</h3>
+    <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #b9975b;border-radius:20px;font-size:11px;letter-spacing:2px;color:#b9975b;">CHAUFFEUR ONLY</span>
+    <p class="muted">Black · Mandarin Interior · Luxury Sedan</p>
+    <div class="features">
+      <span>Chauffeur-Driven</span>
+      <span>Luxury Sedan</span>
+      <span>Premium</span>
+    </div>
+    <button class="outline" onclick="selectVehicle('Rolls-Royce Phantom')">View Details</button>
+    <button class="gold" onclick="showScreen('chauffeur')">Book a Chauffeur →</button>
+  </div>
+</div>
  
   </div>
 </div>
@@ -1053,6 +1071,17 @@ input,select {
 <button class="gold" onclick="selectChauffeur('Mercedes Sprinter')">Select Vehicle</button>
 </div>
 </div>
+
+<div class="vehicle">
+<div class="vehicle-art" style="height:230px;min-height:0;padding:0;display:block;overflow:hidden;">
+  <img src="phantom-gallery/phantom-front-threequarter.jpg" alt="Rolls-Royce Phantom" style="width:100%;height:100%;object-fit:cover;display:block;">
+</div>
+<div class="vehicle-info">
+<h3>Rolls-Royce Phantom</h3>
+<p class="muted">Luxury sedan, chauffeur-driven</p>
+<button class="gold" onclick="selectChauffeur('Rolls-Royce Phantom')">Select Vehicle</button>
+</div>
+</div>
 </div>
 </div>
 
@@ -1072,6 +1101,7 @@ input,select {
       <div class="pick-card" data-vehicle="BMW 530e M Sport" onclick="pickChauffeurVehicle('BMW 530e M Sport')"><img src="images/bmw-front-threequarter.jpg" alt="BMW 530e M Sport"><div>BMW 530e M Sport</div></div>
       <div class="pick-card" data-vehicle="Cadillac Escalade" onclick="pickChauffeurVehicle('Cadillac Escalade')"><img src="escalade-front-threequarter.jpg" alt="Cadillac Escalade"><div>Cadillac Escalade</div></div>
       <div class="pick-card" data-vehicle="Mercedes Sprinter" onclick="pickChauffeurVehicle('Mercedes Sprinter')"><img src="sprinter-website-banner.jpg" alt="Mercedes-Benz Sprinter"><div>Mercedes Sprinter</div></div>
+      <div class="pick-card" data-vehicle="Rolls-Royce Phantom" onclick="pickChauffeurVehicle('Rolls-Royce Phantom')"><img src="phantom-gallery/phantom-front-threequarter.jpg" alt="Rolls-Royce Phantom"><div>Rolls-Royce Phantom</div></div>
     </div>
 
 <form id="chauffeurFinalForm"
@@ -1394,6 +1424,16 @@ const GALLERIES = {
   "images/escalade-interior-rear-seats.jpg",
   "images/escalade-interior-trunk.jpg"
   ],
+  "Rolls-Royce Phantom": [
+  "phantom-gallery/phantom-front-threequarter.jpg",
+  "phantom-gallery/phantom-front.jpg",
+  "phantom-gallery/phantom-side-door-open.jpg",
+  "phantom-gallery/phantom-rear-seats.jpg",
+  "phantom-gallery/phantom-cockpit.jpg",
+  "phantom-gallery/phantom-seat-controls.jpg",
+  "phantom-gallery/phantom-rear-screen.jpg",
+  "phantom-gallery/phantom-console.jpg"
+  ],
   "McLaren Artura": [
   "web/mclaren-artura/mclaren-artura-main.jpg",
   "web/mclaren-artura/mclaren-artura-front-doors.jpg",
@@ -1501,7 +1541,7 @@ function setDetailPhoto(src, el){
 
 function selectVehicle(name) {
   chosenVehicle = name;
-  const chauffeurOnly = (name === "Mercedes-Benz Sprinter" || name === "Cadillac Escalade");
+  const chauffeurOnly = (name === "Mercedes-Benz Sprinter" || name === "Cadillac Escalade" || name === "Rolls-Royce Phantom");
   chosenService = chauffeurOnly ? "Chauffeur Service" : "Car Rental";
 
   const detailName = document.getElementById("detailName");
