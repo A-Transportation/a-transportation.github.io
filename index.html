@@ -430,6 +430,39 @@ input,select {
   }
 }
 
+
+/* A Transportation booking + prices Dec 18 2026 */
+.booking-card{background:#0d0d0f;border:1px solid #b9975b;border-radius:18px;padding:20px;margin:22px 0;box-shadow:0 12px 32px rgba(0,0,0,.45)}
+.booking-card .a-mark{font-family:Georgia,serif;font-size:42px;line-height:1;text-align:center;color:#fff}
+.booking-card .a-name{text-align:center;letter-spacing:4px;font-size:11px;margin:6px 0 4px}
+.booking-card .a-tag{text-align:center;letter-spacing:2px;font-size:9px;color:#d4af77;margin-bottom:16px}
+.booking-card h2{text-align:center;margin:8px 0 6px}
+.booking-card label{display:block;letter-spacing:2px;font-size:10px;color:#d4af77;margin:14px 0 6px;text-transform:uppercase}
+.booking-card input,.booking-card select{width:100%;max-width:100%;min-width:0;background:#17181c;color:#fff;border:1px solid #3a352c;border-radius:10px;padding:13px;color-scheme:dark}
+.booking-dates{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.booking-dates>div{min-width:0}
+.booking-dates input[type="date"]{display:block;-webkit-appearance:none;appearance:none;text-align:left}
+@media (max-width:340px){.booking-dates{grid-template-columns:minmax(0,1fr)}}
+.pay-later{text-align:center;margin:18px 0 4px}
+.pay-later .pay-title{letter-spacing:3px;font-size:10px;color:#d4af77}
+.pay-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
+.pay-badge{border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px}
+.pay-klarna{background:#ffb3c7;color:#17120f}.pay-affirm{background:#fff;color:#0a0a23}.pay-afterpay{background:#b2fce4;color:#0a2e22}
+.price-line{color:#e8bb75;font-weight:bold;margin:8px 0;font-size:15px}
+.price-line small{color:#a5a6aa;font-weight:normal}
+.price-list{margin:22px 0}.price-row{display:flex;justify-content:space-between;gap:14px;padding:11px 2px;border-bottom:1px solid #292929;font-size:13px}
+.price-row b{color:#e8bb75;white-space:nowrap}
+
+.fleet-tools{margin:18px 0}.fleet-tools input,.fleet-tools select{width:100%;background:#17181c;color:#fff;border:1px solid #3a352c;border-radius:999px;padding:14px 18px;margin:6px 0}
+.fleet-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;gap:8px;overflow-x:auto;padding:8px 0}.chip{flex:0 0 auto;background:#17181c;color:#ddd;border:1px solid #444;border-radius:999px;padding:10px 16px}.chip.active{background:linear-gradient(110deg,#f8d99e,#d9a65d);color:#17110b;font-weight:bold}
+.vehicles-hero{text-align:center;padding:8px 4px 2px}.vehicles-hero .eyebrow{letter-spacing:4px}
+.benefits{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid #2b251c;border-radius:16px;overflow:hidden;margin:18px 0;background:#0d0d0f}
+.benefit{padding:18px 14px;text-align:center;border-bottom:1px solid #2b251c}.benefit:nth-child(odd){border-right:1px solid #2b251c}
+.benefit b{display:block;letter-spacing:2px;font-size:11px;color:#e8bb75;margin-bottom:6px}.benefit span{color:#a5a6aa;font-size:12px;line-height:1.5}
+.pay-band{border:1px solid #b9975b;border-radius:18px;padding:22px 18px;text-align:center;margin:22px 0;background:linear-gradient(180deg,#14110c,#0d0d0f)}
+.detail-wrap{padding:0 20px 90px}.detail-price{color:#e8bb75;font-size:24px;font-weight:bold;margin:6px 0}
+.included{border:1px solid #2b251c;border-radius:14px;padding:16px 18px;margin:16px 0;background:#111}.included li{margin:8px 0;color:#ccc}
+.faq-group{letter-spacing:3px;color:#d4af77;font-size:11px;margin:26px 0 8px}
 </style>
 </head>
 <body>
@@ -441,7 +474,9 @@ input,select {
   <div id="navMenu" hidden>
   <button onclick="showScreen('home'); document.getElementById('navMenu').hidden=true">Home</button>
   <button onclick="showScreen('vehicles'); document.getElementById('navMenu').hidden=true">Vehicles</button>
+  <button onclick="showScreen('chauffeur'); document.getElementById('navMenu').hidden=true">Chauffeur</button>
   <button onclick="showScreen('booking'); document.getElementById('navMenu').hidden=true">Booking</button>
+  <button onclick="showScreen('faqScreen'); document.getElementById('navMenu').hidden=true">FAQ</button>
   <button onclick="showScreen('account'); document.getElementById('navMenu').hidden=true">Account</button>
 </div>
   <style>
@@ -488,6 +523,8 @@ input,select {
 <p>Private cars, chauffeur service, and private flights — arranged personally, for every journey.</p>
 </div>
 <div class="content">
+
+
 <div class="tiles">
 <div class="tile">
 <div class="tile-art"><img src="bmw-rent-tile.jpg" style="width:100%;height:100%;object-fit:cover;"></div>
@@ -514,6 +551,18 @@ input,select {
 <h3>DELIVERED TO YOUR DOOR</h3>
 <p class="muted">Your vehicle, at your hotel, home, or the airport — on your schedule.</p>
 </div>
+<section class="pay-band">
+<h2>Drive now. Pay over time.</h2>
+<p class="muted">Split an eligible rental or chauffeur booking into smaller payments at checkout.</p>
+<div class="pay-badges"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
+<p class="muted" style="font-size:11px">Third-party plans, subject to approval. Terms shown at Stripe checkout.</p>
+<button class="gold" onclick="showScreen('vehicles')">See Cars &amp; Prices</button></section>
+<h2>Most Requested</h2>
+<div class="price-row"><span>Lamborghini Urus</span><b>from $900/day</b></div>
+<div class="price-row"><span>Lamborghini Huracan EVO</span><b>from $1,100/day</b></div>
+<div class="price-row"><span>McLaren Artura</span><b>from $875/day</b></div>
+<div class="price-row"><span>Porsche 911 Cabriolet</span><b>from $625/day</b></div>
+<button class="outline" onclick="showScreen('vehicles')" style="margin-top:14px">Choose Your Drive →</button>
 <h2>EXPERIENCE LUXURY WITHOUT COMPROMISE</h2>
 <p class="muted">Exceptional vehicles. Personalized chauffeur services. A seamless luxury experience, tailored to every journey.</p>
 <button class="gold" onclick="showScreen('rent')">Explore Our Vehicles</button>
@@ -522,8 +571,7 @@ input,select {
 <div class="tile-body">
 <h3>FLY PRIVATE</h3>
 <p>From the tarmac to your door. Private flights arranged on request — with your chauffeur waiting when you land.</p>
-<button onclick="window.open('https://perejets.com/r/NQTER6','_blank')">Request a Private Flight →</button>
-<p class="muted" style="font-size:12px;margin-top:10px">Flights arranged through our partner PereJets. A Transportation may earn a commission on completed flights.</p>
+<button onclick="showScreen('chauffeur')">Request Availability →</button>
 </div>
 </div>
 <div class="tile" style="margin:22px 0">
@@ -534,19 +582,12 @@ input,select {
 <button onclick="showScreen('vehicles')">See the Sprinter →</button>
 </div>
 </div>
+
 <div class="steps">
 <h2>HOW IT WORKS</h2>
 <div class="step"><span class="num">1</span><div><h3>Request availability</h3><p class="muted">Tell us the car, the dates, and where you need it.</p></div></div>
 <div class="step"><span class="num">2</span><div><h3>We confirm personally</h3><p class="muted">A member of our team replies and confirms your booking.</p></div></div>
 <div class="step"><span class="num">3</span><div><h3>Enjoy the ride</h3><p class="muted">Your vehicle is delivered, and the journey is yours.</p></div></div>
-</div>
-<div class="faq" id="faq">
-<h2>GOOD TO KNOW</h2>
-<div class="qa"><h3>Is a car available for my date?</h3><p class="muted">Availability varies — request availability for your date and we will review your request and confirm.</p></div>
-<div class="qa"><h3>Which areas do you serve?</h3><p class="muted">Beverly Hills, Los Angeles, San Francisco, and all of California — for airport transfers and private rides.</p></div>
-<div class="qa"><h3>How do I request a booking?</h3><p class="muted">Choose a car and share your date, time, pickup location, and destination. For airport trips, add your flight details and number of passengers.</p></div>
-<div class="qa"><h3>Is my booking confirmed straight away?</h3><p class="muted">No. Every request is reviewed first, and we confirm availability before anything is booked.</p></div>
-<div class="qa"><h3>How do I pay?</h3><p class="muted">Secure card payments are accepted — Visa, Mastercard, and American Express, processed securely by Stripe. Once your booking is confirmed, we will send you a secure payment link.</p></div>
 </div>
 <div class="story" id="story">
 <h2>OUR STORY</h2>
@@ -585,6 +626,26 @@ input,select {
 </div>
 </div>
 </div>
+
+<!-- FAQ (separate screen) -->
+<div class="screen" id="faqScreen"><button class="back-btn" onclick="showScreen('home')">← Back</button><div class="content"><div class="faq" id="faq">
+<h2>GOOD TO KNOW</h2><p class="muted">Booking, payment, delivery and chauffeur — answered plainly.</p><div class="faq-group">BOOKING &amp; PAYMENT</div>
+<div class="qa"><h3>Is a car available for my date?</h3><p class="muted">Availability varies — request availability for your date and we will review your request and confirm.</p></div>
+<div class="qa"><h3>Which areas do you serve?</h3><p class="muted">Beverly Hills, Los Angeles, San Francisco, and all of California — for airport transfers and private rides.</p></div>
+<div class="qa"><h3>How do I request a booking?</h3><p class="muted">Choose a car and share your date, time, pickup location, and destination. For airport trips, add your flight details and number of passengers.</p></div>
+<div class="qa"><h3>Is my booking confirmed straight away?</h3><p class="muted">No. Every request is reviewed first, and we confirm availability before anything is booked.</p></div>
+<div class="qa"><h3>How do I pay?</h3><p class="muted">Secure card payments are accepted — Visa, Mastercard, and American Express, processed securely by Stripe. You can also pay over time with Klarna, Affirm, or Afterpay on eligible bookings, subject to approval. Once your booking is confirmed, we will send you a secure Stripe payment link and the options will appear at checkout.</p></div>
+<div class="faq-group">RENTAL REQUIREMENTS</div>
+<div class="qa"><h3>What do I need to rent?</h3><p class="muted">Drivers must be 21 or older with a valid driver's license and full-coverage insurance. We verify details before the rental, and a signed agreement and refundable security deposit apply.</p></div>
+<div class="qa"><h3>How much is the deposit?</h3><p class="muted">Most cars are $1,000. Select high-end cars are $2,000. Your exact deposit is confirmed in your quote before you pay anything.</p></div>
+<div class="qa"><h3>How many miles are included?</h3><p class="muted">100 miles per day on most rentals. Extra miles, delivery and any minimum-day rule are shown clearly in your quote.</p></div>
+<div class="qa"><h3>Can the car come to me?</h3><p class="muted">Yes — delivery to a residence, hotel, airport or private terminal can be arranged. Tell us where, and we confirm the delivery fee with your quote.</p></div>
+<div class="faq-group">CHAUFFEUR &amp; FLIGHTS</div>
+<div class="qa"><h3>Can I be driven instead?</h3><p class="muted">Yes. Choose chauffeur service for airport transfers, evenings out, events or a full day — request availability and we reply personally.</p></div>
+<div class="qa"><h3>Do you arrange private flights?</h3><p class="muted">Private flights are arranged on request, with ground transport coordinated around your arrival and departure.</p></div>
+<button class="gold" onclick="showScreen('booking')">Request Availability →</button>
+</div>
+</div></div>
 
 <!-- RENT -->
 <div class="screen" id="rent">
@@ -628,7 +689,8 @@ input,select {
 <h2 style="margin-top:30px">Featured Vehicles</h2>
 
 <div class="vehicle"> 
-<div class="vehicle-art" style="height:auto;"><img src="web/mclaren-artura/mclaren-artura-main.jpg" style="width:100%;height:auto;display:block;border-radius:12px;"></div><div class="vehicle-info"><h3>McLaren Artura</h3><div class="muted">Black · Luxury Convertible Supercar</div>
+<div class="vehicle-art" style="height:auto;"><img src="web/mclaren-artura/mclaren-artura-main.jpg" style="width:100%;height:auto;display:block;border-radius:12px;"></div><div class="vehicle-info"><h3>McLaren Artura</h3>
+<div class="price-line">Starting at $875/day <small>· pay over time available</small></div><div class="muted">Black · Luxury Convertible Supercar</div>
 <div class="features"><span>Automatic</span><span>Convertible</span><span>Supercar</span></div>
 <button class="outline" onclick="selectVehicle('McLaren Artura')">View Vehicle</button>
 </div>
@@ -640,10 +702,99 @@ input,select {
 <!-- VEHICLES -->
 <div class="screen" id="vehicles">
   <div class="content">
-    <h2>Our Fleet</h2>
-<p class="muted" style="color:#b9975b;letter-spacing:3px;font-size:12px;">YOUR JOURNEY, OUR SIGNATURE</p>
-<p style="color:#ccc;line-height:1.8;text-align:center;">Discover a curated collection of exceptional vehicles. Every detail designed for comfort, elegance, and unforgettable journeys.</p>
-<p class="muted" style="text-align:center;">Cars marked <span style="color:#b9975b;">CHAUFFEUR ONLY</span> come with a driver — they can't be rented to drive yourself.</p>
+<div class="vehicles-hero"><div class="eyebrow">— VEHICLES —</div><h2>Luxury vehicles,<br><span style="color:#d4af77">delivered to your door.</span></h2><p class="muted">Beverly Hills • San Francisco, California<br>Drive yourself or be driven.</p></div>
+<!-- BOOKING / CHECK AVAILABILITY -->
+<section class="booking-card" id="check-availability" aria-label="Check availability">
+<h2>Drive now. Pay over time.</h2>
+<p class="muted" style="text-align:center">Luxury vehicles, delivered to your door.<br>Beverly Hills &bull; San Francisco, California</p>
+<form id="availabilityForm" action="https://formspree.io/f/mwllabjn" method="POST">
+<input type="hidden" name="_subject" value="Check availability — A Transportation website">
+<input type="hidden" name="service" value="Luxury car rental — check availability">
+<div class="booking-dates">
+<div><label for="bkStart">Dates — Pickup</label><input id="bkStart" name="pickup_date" type="date" required></div>
+<div><label for="bkEnd">Return</label><input id="bkEnd" name="return_date" type="date" required></div>
+</div>
+<label for="bkVehicle">Vehicle</label>
+<select id="bkVehicle" name="vehicle" required><option value="">Any vehicle / help me choose</option>
+<option value="2022 Lamborghini Urus (Matte Black) — from $900/day">2022 Lamborghini Urus (Matte Black) — from $900/day</option>
+<option value="2024 Lamborghini Urus Performante (Blue) — from $1,100/day">2024 Lamborghini Urus Performante (Blue) — from $1,100/day</option>
+<option value="2024 Lamborghini Tecnica 60th (Purple) — from $1,300/day">2024 Lamborghini Tecnica 60th (Purple) — from $1,300/day</option>
+<option value="2021 Lamborghini Evo Spyder (Yellow) — from $1,100/day">2021 Lamborghini Evo Spyder (Yellow) — from $1,100/day</option>
+<option value="2017 Lamborghini Huracan Spyder — from $1,100/day">2017 Lamborghini Huracan Spyder — from $1,100/day</option>
+<option value="2022 Ferrari Roma (Red) — from $825/day">2022 Ferrari Roma (Red) — from $825/day</option>
+<option value="2023 McLaren Artura (Grey) — from $875/day">2023 McLaren Artura (Grey) — from $875/day</option>
+<option value="2025 McLaren Artura Spyder — from $950/day">2025 McLaren Artura Spyder — from $950/day</option>
+<option value="2020 McLaren 720s Performance — from $950/day">2020 McLaren 720s Performance — from $950/day</option>
+<option value="2017 McLaren 570s — from $825/day">2017 McLaren 570s — from $825/day</option>
+<option value="2015 McLaren 650s Spyder — from $825/day">2015 McLaren 650s Spyder — from $825/day</option>
+<option value="2024 Maserati MC20 Cielo — from $950/day">2024 Maserati MC20 Cielo — from $950/day</option>
+<option value="2021 Bentley GTC — from $875/day">2021 Bentley GTC — from $875/day</option>
+<option value="2020 Rolls-Royce Cullinan — from $1,150/day">2020 Rolls-Royce Cullinan — from $1,150/day</option>
+<option value="2023 Rolls-Royce Cullinan Mansory — from $1,500/day">2023 Rolls-Royce Cullinan Mansory — from $1,500/day</option>
+<option value="2022 Rolls-Royce Cullinan Black Badge — from $1,300/day">2022 Rolls-Royce Cullinan Black Badge — from $1,300/day</option>
+<option value="2016 Rolls-Royce Wraith — from $750/day">2016 Rolls-Royce Wraith — from $750/day</option>
+<option value="2022 Porsche 911 Turbo S Cab — from $900/day">2022 Porsche 911 Turbo S Cab — from $900/day</option>
+<option value="2022 Porsche 911 Carrera 4S Cab — from $625/day">2022 Porsche 911 Carrera 4S Cab — from $625/day</option>
+<option value="2025 Porsche 911 Carrera Cab — from $650/day">2025 Porsche 911 Carrera Cab — from $650/day</option>
+<option value="2022 Porsche 911 Carrera S — from $650/day">2022 Porsche 911 Carrera S — from $650/day</option>
+<option value="2026 BMW M4 Competition — from $500/day">2026 BMW M4 Competition — from $500/day</option>
+<option value="2023 BMW M4 Competition Convertible — from $500/day">2023 BMW M4 Competition Convertible — from $500/day</option>
+<option value="2021 Chevrolet C8 Convertible — from $500/day">2021 Chevrolet C8 Convertible — from $500/day</option>
+<option value="2023 Dodge Ram TRX — from $500/day">2023 Dodge Ram TRX — from $500/day</option>
+<option value="2026 Toyota Sequoia TRD Pro — from $400/day">2026 Toyota Sequoia TRD Pro — from $400/day</option>
+<option value="2025 Land Rover Range Rover — from $525/day">2025 Land Rover Range Rover — from $525/day</option>
+<option value="2025 Cadillac Escalade ESV — from $600/day">2025 Cadillac Escalade ESV — from $600/day</option>
+<option value="2024 Cadillac Escalade ESV Sport Premium — from $525/day">2024 Cadillac Escalade ESV Sport Premium — from $525/day</option>
+<option value="2021 Mercedes-Benz S580 — from $450/day">2021 Mercedes-Benz S580 — from $450/day</option>
+<option value="2021 Mercedes-Benz G63 AMG (Dark Grey) — from $600/day">2021 Mercedes-Benz G63 AMG (Dark Grey) — from $600/day</option>
+<option value="2021 Mercedes-Benz G63 AMG (Black) — from $650/day">2021 Mercedes-Benz G63 AMG (Black) — from $650/day</option>
+<option value="2022 Mercedes-Benz G63 AMG (Matte Tan) — from $650/day">2022 Mercedes-Benz G63 AMG (Matte Tan) — from $650/day</option>
+<option value="2021 Mercedes-Benz GLS 600 — from $650/day">2021 Mercedes-Benz GLS 600 — from $650/day</option>
+<option value="2024 Mercedes-Benz C63 S — from $500/day">2024 Mercedes-Benz C63 S — from $500/day</option>
+<option value="2022 Tesla Model S Plaid — from $300/day">2022 Tesla Model S Plaid — from $300/day</option>
+<option value="1967 Cadillac Coupe DeVille Convertible — from $650/day">1967 Cadillac Coupe DeVille Convertible — from $650/day</option>
+<option value="1967 Chevrolet Impala Convertible — from $600/day">1967 Chevrolet Impala Convertible — from $600/day</option>
+<option value="1965 Ford Mustang Convertible — from $600/day">1965 Ford Mustang Convertible — from $600/day</option>
+<option value="Chauffeur service">Chauffeur service — request availability</option>
+<option value="Private flight">Private flight — request availability</option>
+</select>
+<label for="bkDelivered">Delivered to</label>
+<select id="bkDelivered" name="delivered_to" required>
+<option>Residence</option><option>Hotel</option><option>Airport</option><option>Private terminal</option><option>Other</option>
+</select>
+<label for="bkAddress">Delivery city / address</label>
+<input id="bkAddress" name="delivery_address" placeholder="Beverly Hills, Los Angeles, San Francisco…">
+<label for="bkName">Your name</label><input id="bkName" name="name" required autocomplete="name" placeholder="Full name">
+<label for="bkContact">Phone or email</label><input id="bkContact" name="contact" required placeholder="How can we reach you?">
+<button class="gold" type="submit" style="margin-top:18px">CHECK AVAILABILITY &rarr;</button>
+<p id="availabilityStatus" role="status" style="display:none;margin-top:14px;text-align:center"></p>
+</form>
+<p class="muted" style="text-align:center;margin-top:12px">21+ &bull; Valid driver&rsquo;s license &bull; Full coverage insurance required<br>Request only — we confirm availability personally before anything is booked.</p>
+<div class="pay-later"><div class="pay-title">PAY LATER WITH</div>
+<div class="pay-badges"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
+<p class="muted">Book now, pay over time. Split your rental or chauffeur into smaller payments at checkout with Klarna, Affirm, or Afterpay via our secure Stripe payment link.</p>
+<p class="muted" style="font-size:11px">Payment plans are offered by third-party providers on eligible bookings, subject to approval. Terms shown at checkout.</p></div>
+</section>
+<script>
+(function(){var f=document.getElementById('availabilityForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]'),st=document.getElementById('availabilityStatus');b.disabled=true;b.textContent='Sending...';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error('send failed');f.reset();st.style.display='block';st.style.color='#c9a45c';st.textContent='Thank you. We received your request and will reply personally.';b.textContent='Request Sent';}).catch(function(){st.style.display='block';st.style.color='#fff';st.textContent='Something went wrong. Please call (323) 553-2021 or chat on WhatsApp.';b.disabled=false;b.innerHTML='CHECK AVAILABILITY &rarr;';});});})();
+</script>
+
+<div class="benefits">
+<div class="benefit"><b>DELIVERED TO YOU</b><span>Residence, hotel, airport or private terminal</span></div>
+<div class="benefit"><b>SELF-DRIVE OR CHAUFFEUR</b><span>Drive yourself, or let us drive</span></div>
+<div class="benefit"><b>PERSONAL REPLY</b><span>Real people confirm every request</span></div>
+<div class="benefit"><b>PAY OVER TIME</b><span>Klarna, Affirm &amp; Afterpay on eligible bookings</span></div>
+</div>
+<p class="muted" style="text-align:center;">Cars marked <span style="color:#b9975b;">CHAUFFEUR ONLY</span> come with a driver.</p>
+<div class="fleet-tools" aria-label="Search the fleet">
+<h2>Choose your drive.</h2>
+<input id="fleetSearch" type="search" placeholder="Search make or model, e.g. Urus" oninput="filterFleet()">
+<div class="fleet-row"><select id="fleetMake" onchange="filterFleet()"><option value="">All makes</option></select>
+<select id="fleetSort" onchange="filterFleet()"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option></select></div>
+<div class="chips" id="fleetChips"><button class="chip active" data-type="" onclick="setFleetType(this)">All</button><button class="chip" data-type="supercar" onclick="setFleetType(this)">Sports &amp; Supercars</button><button class="chip" data-type="luxury" onclick="setFleetType(this)">Luxury</button><button class="chip" data-type="suv" onclick="setFleetType(this)">SUV</button><button class="chip" data-type="chauffeur" onclick="setFleetType(this)">Chauffeur</button></div>
+<p class="muted" id="fleetCount"></p></div>
+<div id="fleetGrid">
+
     <style>
       #vehicles .vehicle {
         overflow: hidden;
@@ -678,12 +829,13 @@ input,select {
       .pick-card.selected{border-color:#b9975b;box-shadow:0 0 0 1px #b9975b;}
     </style>
 
-    <div class="vehicle">
+    <div class="vehicle fleet-card" data-name="mclaren artura" data-make="McLaren" data-type="supercar luxury" data-price="875">
   <div class="vehicle-art">
     <img src="web/mclaren-artura/mclaren-artura-main.jpg" alt="McLaren Artura">
   </div>
   <div class="vehicle-info">
     <h3>McLaren Artura</h3>
+<div class="price-line">Starting at $875/day <small>· pay over time available</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">Black · Luxury Convertible Supercar</p>
     <div class="features">
@@ -693,12 +845,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="porsche 911 cabriolet" data-make="Porsche" data-type="supercar luxury" data-price="625">
   <div class="vehicle-art">
     <img src="web/porsche-911-cabriolet/porsche-911-cabriolet-main.jpg" alt="Porsche 911 Cabriolet">
   </div>
   <div class="vehicle-info">
     <h3>Porsche 911 Cabriolet</h3>
+<div class="price-line">Starting at $625/day <small>· pay over time available</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">Blue · Luxury Convertible Sports Car</p>
     <div class="features">
@@ -708,12 +861,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="mclaren" data-make="McLaren" data-type="supercar luxury" data-price="">
   <div class="vehicle-art">
     <img src="web/white-mclaren/white-mclaren-main.jpg" alt="McLaren">
   </div>
   <div class="vehicle-info">
     <h3>McLaren</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">White · Luxury Supercar</p>
     <div class="features">
@@ -723,12 +877,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="lamborghini huracan evo" data-make="Lamborghini" data-type="supercar luxury" data-price="1100">
   <div class="vehicle-art">
     <img src="web/lambo-evo-black-2021/lambo-evo-black-main.jpg" alt="Lamborghini Huracan EVO">
   </div>
   <div class="vehicle-info">
     <h3>Lamborghini Huracan EVO</h3>
+<div class="price-line">Starting at $1,100/day <small>· pay over time available</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2021 · Black · Luxury Convertible Supercar</p>
     <div class="features">
@@ -738,12 +893,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="ferrari 488" data-make="Ferrari" data-type="supercar luxury" data-price="">
   <div class="vehicle-art">
     <img src="web/ferrari-488/ferrari-488-main.jpg" alt="Ferrari 488">
   </div>
   <div class="vehicle-info">
     <h3>Ferrari 488</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">Silver · Luxury Convertible Supercar</p>
     <div class="features">
@@ -753,12 +909,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="lamborghini urus" data-make="Lamborghini" data-type="supercar luxury suv" data-price="900">
   <div class="vehicle-art">
     <img src="web/urus-black-red-interior/urus-red-main.jpg" alt="Lamborghini Urus">
   </div>
   <div class="vehicle-info">
     <h3>Lamborghini Urus</h3>
+<div class="price-line">Starting at $900/day <small>· pay over time available</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">Black · Red Interior · Luxury SUV</p>
     <div class="features">
@@ -768,12 +925,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="lamborghini urus 2019" data-make="Lamborghini" data-type="supercar luxury suv" data-price="900">
   <div class="vehicle-art">
     <img src="web/urus-black-2019/urus-2019-main.jpg" alt="Lamborghini Urus 2019">
   </div>
   <div class="vehicle-info">
     <h3>Lamborghini Urus 2019</h3>
+<div class="price-line">Starting at $900/day <small>· pay over time available</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2019 · Black · Luxury SUV</p>
     <div class="features">
@@ -783,12 +941,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="rolls royce dawn" data-make="Rolls" data-type="luxury" data-price="">
   <div class="vehicle-art">
     <img src="web/rolls-royce-dawn-2018/dawn-main.jpg" alt="Rolls Royce Dawn">
   </div>
   <div class="vehicle-info">
     <h3>Rolls Royce Dawn</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2018 · White · Luxury Convertible</p>
     <div class="features">
@@ -798,12 +957,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="range rover sport" data-make="Range" data-type="suv luxury" data-price="525">
   <div class="vehicle-art">
     <img src="web/range-rover-sport-2024/range-rover-main.jpg" alt="Range Rover Sport">
   </div>
   <div class="vehicle-info">
     <h3>Range Rover Sport</h3>
+<div class="price-line">Starting at $525/day <small>· pay over time available</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2024 · Black · Luxury SUV</p>
     <div class="features">
@@ -813,12 +973,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="ford mustang" data-make="Ford" data-type="luxury" data-price="">
   <div class="vehicle-art">
     <img src="web/ford-mustang-2024/mustang-main.jpg" alt="Ford Mustang">
   </div>
   <div class="vehicle-info">
     <h3>Ford Mustang</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2024 · Grey · Convertible</p>
     <div class="features">
@@ -828,12 +989,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="jeep wrangler" data-make="Jeep" data-type="suv luxury" data-price="">
   <div class="vehicle-art">
     <img src="web/jeep-wrangler-2022/jeep-main.jpg" alt="Jeep Wrangler">
   </div>
   <div class="vehicle-info">
     <h3>Jeep Wrangler</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2022 · White · High Tide</p>
     <div class="features">
@@ -843,12 +1005,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="bmw 530e m sport" data-make="BMW" data-type="luxury" data-price="">
       <div class="vehicle-art">
         <img src="images/bmw-front-threequarter.jpg" alt="BMW 530e M Sport">
       </div>
       <div class="vehicle-info">
         <h3>BMW 530e M Sport</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
         <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #b9975b;border-radius:20px;font-size:11px;letter-spacing:2px;color:#b9975b;">RENTAL &amp; CHAUFFEUR</span>
         <p class="muted">2019 · Luxury Plug-in Hybrid Sedan</p>
         <div class="features">
@@ -858,12 +1021,13 @@ input,select {
       </div>
     </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="chevrolet equinox ev" data-make="Chevrolet" data-type="suv luxury" data-price="">
       <div class="vehicle-art">
         <img src="images/equinox-front-threequarter.jpg" alt="Chevrolet Equinox EV">
       </div>
       <div class="vehicle-info">
         <h3>Chevrolet Equinox EV</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
         <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
         <p class="muted">2025 · Electric SUV</p>
         <div class="features">
@@ -873,12 +1037,13 @@ input,select {
       </div>
     </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="chevrolet trax rs" data-make="Chevrolet" data-type="suv luxury" data-price="">
       <div class="vehicle-art">
       <img src="images/trax-front-threequarter.jpg" alt="Chevrolet Trax RS">
       </div>
       <div class="vehicle-info">
         <h3>Chevrolet Trax RS</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
         <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
         <p class="muted">2026 · Sporty Compact SUV</p>
         <div class="features">
@@ -888,12 +1053,13 @@ input,select {
       </div>
     </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="chevrolet sonic lt" data-make="Chevrolet" data-type="luxury" data-price="">
   <div class="vehicle-art">
     <img src="images/sonic-front-threequarter.jpg" alt="2017 Chevrolet Sonic LT">
   </div>
   <div class="vehicle-info">
     <h3>Chevrolet Sonic LT</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2017 · White Sedan</p>
     <div class="features">
@@ -905,12 +1071,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="mercedes-benz sprinter" data-make="Mercedes-Benz" data-type="luxury chauffeur" data-price="">
   <div class="vehicle-art">
     <img src="images/sprinter-front-threequarter.jpg" alt="Mercedes-Benz Sprinter">
   </div>
   <div class="vehicle-info">
     <h3>Mercedes-Benz Sprinter</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #b9975b;border-radius:20px;font-size:11px;letter-spacing:2px;color:#b9975b;">CHAUFFEUR ONLY</span>
     <p class="muted">Luxury Group Van</p>
     <div class="features">
@@ -923,12 +1090,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="cadillac escalade" data-make="Cadillac" data-type="suv luxury chauffeur" data-price="">
   <div class="vehicle-art">
     <img src="escalade-front-threequarter.jpg" alt="Cadillac Escalade">
   </div>
   <div class="vehicle-info">
     <h3>Cadillac Escalade</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #b9975b;border-radius:20px;font-size:11px;letter-spacing:2px;color:#b9975b;">CHAUFFEUR ONLY</span>
     <p class="muted">Luxury SUV</p>
     <div class="features">
@@ -941,12 +1109,13 @@ input,select {
   </div>
 </div>
 
-<div class="vehicle">
+<div class="vehicle fleet-card" data-name="rolls-royce phantom" data-make="Rolls-Royce" data-type="luxury chauffeur" data-price="">
   <div class="vehicle-art">
     <img src="phantom-gallery/phantom-front-threequarter.jpg" alt="Rolls-Royce Phantom">
   </div>
   <div class="vehicle-info">
     <h3>Rolls-Royce Phantom</h3>
+<div class="price-line">Request availability <small>· price confirmed personally</small></div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #b9975b;border-radius:20px;font-size:11px;letter-spacing:2px;color:#b9975b;">CHAUFFEUR ONLY</span>
     <p class="muted">Black · Mandarin Interior · Luxury Sedan</p>
     <div class="features">
@@ -959,6 +1128,52 @@ input,select {
   </div>
 </div>
  
+</div>
+<section class="price-list" id="price-list">
+<h2>Starting Prices</h2>
+<p class="muted">Starting at prices per day. Final price depends on dates, delivery, miles, deposit and availability — we confirm personally before booking. Pay over time with Klarna, Affirm, or Afterpay on eligible bookings, subject to approval.</p>
+<div class="price-row"><span>2022 Lamborghini Urus (Matte Black)</span><b>from $900/day</b></div>
+<div class="price-row"><span>2024 Lamborghini Urus Performante (Blue)</span><b>from $1,100/day</b></div>
+<div class="price-row"><span>2024 Lamborghini Tecnica 60th (Purple)</span><b>from $1,300/day</b></div>
+<div class="price-row"><span>2021 Lamborghini Evo Spyder (Yellow)</span><b>from $1,100/day</b></div>
+<div class="price-row"><span>2017 Lamborghini Huracan Spyder</span><b>from $1,100/day</b></div>
+<div class="price-row"><span>2022 Ferrari Roma (Red)</span><b>from $825/day</b></div>
+<div class="price-row"><span>2023 McLaren Artura (Grey)</span><b>from $875/day</b></div>
+<div class="price-row"><span>2025 McLaren Artura Spyder</span><b>from $950/day</b></div>
+<div class="price-row"><span>2020 McLaren 720s Performance</span><b>from $950/day</b></div>
+<div class="price-row"><span>2017 McLaren 570s</span><b>from $825/day</b></div>
+<div class="price-row"><span>2015 McLaren 650s Spyder</span><b>from $825/day</b></div>
+<div class="price-row"><span>2024 Maserati MC20 Cielo</span><b>from $950/day</b></div>
+<div class="price-row"><span>2021 Bentley GTC</span><b>from $875/day</b></div>
+<div class="price-row"><span>2020 Rolls-Royce Cullinan</span><b>from $1,150/day</b></div>
+<div class="price-row"><span>2023 Rolls-Royce Cullinan Mansory</span><b>from $1,500/day</b></div>
+<div class="price-row"><span>2022 Rolls-Royce Cullinan Black Badge</span><b>from $1,300/day</b></div>
+<div class="price-row"><span>2016 Rolls-Royce Wraith</span><b>from $750/day</b></div>
+<div class="price-row"><span>2022 Porsche 911 Turbo S Cab</span><b>from $900/day</b></div>
+<div class="price-row"><span>2022 Porsche 911 Carrera 4S Cab</span><b>from $625/day</b></div>
+<div class="price-row"><span>2025 Porsche 911 Carrera Cab</span><b>from $650/day</b></div>
+<div class="price-row"><span>2022 Porsche 911 Carrera S</span><b>from $650/day</b></div>
+<div class="price-row"><span>2026 BMW M4 Competition</span><b>from $500/day</b></div>
+<div class="price-row"><span>2023 BMW M4 Competition Convertible</span><b>from $500/day</b></div>
+<div class="price-row"><span>2021 Chevrolet C8 Convertible</span><b>from $500/day</b></div>
+<div class="price-row"><span>2023 Dodge Ram TRX</span><b>from $500/day</b></div>
+<div class="price-row"><span>2026 Toyota Sequoia TRD Pro</span><b>from $400/day</b></div>
+<div class="price-row"><span>2025 Land Rover Range Rover</span><b>from $525/day</b></div>
+<div class="price-row"><span>2025 Cadillac Escalade ESV</span><b>from $600/day</b></div>
+<div class="price-row"><span>2024 Cadillac Escalade ESV Sport Premium</span><b>from $525/day</b></div>
+<div class="price-row"><span>2021 Mercedes-Benz S580</span><b>from $450/day</b></div>
+<div class="price-row"><span>2021 Mercedes-Benz G63 AMG (Dark Grey)</span><b>from $600/day</b></div>
+<div class="price-row"><span>2021 Mercedes-Benz G63 AMG (Black)</span><b>from $650/day</b></div>
+<div class="price-row"><span>2022 Mercedes-Benz G63 AMG (Matte Tan)</span><b>from $650/day</b></div>
+<div class="price-row"><span>2021 Mercedes-Benz GLS 600</span><b>from $650/day</b></div>
+<div class="price-row"><span>2024 Mercedes-Benz C63 S</span><b>from $500/day</b></div>
+<div class="price-row"><span>2022 Tesla Model S Plaid</span><b>from $300/day</b></div>
+<div class="price-row"><span>1967 Cadillac Coupe DeVille Convertible</span><b>from $650/day</b></div>
+<div class="price-row"><span>1967 Chevrolet Impala Convertible</span><b>from $600/day</b></div>
+<div class="price-row"><span>1965 Ford Mustang Convertible</span><b>from $600/day</b></div>
+<p class="muted" style="margin-top:14px">100 miles/day included on most rentals. Deposit, delivery and any minimum-day rules are confirmed with your quote.</p>
+</section>
+
   </div>
 </div>
 
@@ -971,9 +1186,23 @@ input,select {
 .gal-strip img{flex:0 0 auto;width:112px;height:75px;object-fit:cover;border-radius:10px;border:2px solid #333;cursor:pointer;scroll-snap-align:start;}
 .gal-strip img.active{border-color:#b9975b;}
 </style>
-<h2 id="detailName" style="padding:16px 20px 0;">BMW 530e M Sport</h2>
-<div class="notice" id="detailNotice">Rental prices and availability will be added later. No booking or payment is processed yet.</div>
-<button class="gold" id="detailCta" onclick="showScreen('booking')">Request This Vehicle</button>
+<div class="detail-wrap">
+<h2 id="detailName">BMW 530e M Sport</h2>
+<div class="detail-price" id="detailPrice">Request availability</div>
+<p class="muted" id="detailMeta">Beverly Hills • San Francisco, California</p>
+<div class="pay-badges" style="justify-content:flex-start"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
+<div class="notice" id="detailNotice">Request only — we confirm availability and final price personally before anything is booked. No payment to request.</div>
+<div class="included"><b style="color:#e8bb75;letter-spacing:2px;font-size:11px">GOOD TO KNOW</b>
+<ul>
+<li>21+ · valid driver's license · full-coverage insurance for self-drive rentals</li>
+<li>100 miles/day included on most rentals</li>
+<li>Refundable deposit confirmed in your quote ($1,000 most cars)</li>
+<li>Delivery to residence, hotel, airport or private terminal available</li>
+<li>Pay over time on eligible bookings, subject to approval</li>
+</ul></div>
+<button class="gold" id="detailCta" onclick="showScreen('booking')">Check Availability →</button>
+<button class="outline" onclick="showScreen('vehicles')" style="margin-top:10px">See Similar Cars</button>
+</div>
 </div>
 
 <!-- CHAUFFEUR -->
@@ -981,7 +1210,11 @@ input,select {
 <button class="back-btn" onclick="showScreen('vehicles')">← Back to Vehicles</button>
 <div class="content">
 <h2>Book a Chauffeur</h2>
-<p class="muted">Professional private transportation.</p>
+<p class="muted">Airport transfers, evenings out, events and full days — arranged personally in Beverly Hills, Los Angeles, San Francisco and across California.</p>
+<div class="benefits">
+<div class="benefit"><b>PERSONAL REPLY</b><span>Every trip confirmed by our team</span></div>
+<div class="benefit"><b>PAY OVER TIME</b><span>Klarna, Affirm &amp; Afterpay on eligible bookings</span></div>
+</div>
 
 <div class="tabs">
 <button class="selected" onclick="setTrip(this,'Airport Transfer')">Airport</button>
@@ -1191,6 +1424,9 @@ input,select {
 <h2>Reservation Request</h2>
 <p class="muted">Request your luxury vehicle. Our team will contact you to confirm availability and provide a personalized quote.</p>
 <div class="notice" id="selection">No vehicle selected.</div>
+<p class="muted">No payment to request. We review your dates, confirm availability personally, then send a secure Stripe payment link.</p>
+<div class="pay-badges" style="justify-content:flex-start"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
+<p class="muted" style="font-size:11px">Pay over time on eligible bookings, subject to approval. Terms shown at checkout.</p>
 <h3 style="margin-top:18px;">Choose your vehicle</h3>
 <div class="pick-grid" id="rentalPickGrid">
   <div class="pick-card" data-vehicle="BMW 530e M Sport" onclick="pickRentalVehicle('BMW 530e M Sport')"><img src="images/bmw-front-threequarter.jpg" alt="BMW 530e M Sport"><div>BMW 530e M Sport</div></div>
@@ -1286,7 +1522,7 @@ input,select {
 </div>
 <div class="foot-cols">
 <div><h4>WHERE WE DRIVE</h4><p>Los Angeles<br>Beverly Hills<br>San Francisco<br>All of California</p></div>
-<div><h4>EXPLORE</h4><p><a href="#" onclick="showScreen('vehicles');return false;">Our Vehicles</a><br><a href="#" onclick="showScreen('booking');return false;">Request availability</a><br><a href="#" onclick="showScreen('home');document.getElementById('faq').scrollIntoView();return false;">Good to Know</a><br><a href="#" onclick="showScreen('home');document.getElementById('story').scrollIntoView();return false;">Our Story</a></p></div>
+<div><h4>EXPLORE</h4><p><a href="#" onclick="showScreen('vehicles');return false;">Our Vehicles</a><br><a href="#" onclick="showScreen('booking');return false;">Request availability</a><br><a href="#" onclick="showScreen('chauffeur');return false;">Chauffeur</a><br><a href="#" onclick="showScreen('faqScreen');return false;">Good to Know / FAQ</a><br><a href="#" onclick="showScreen('home');document.getElementById('story').scrollIntoView();return false;">Our Story</a></p></div>
 <div><h4>CONTACT</h4><p><a href="https://wa.me/13235532021" target="_blank" rel="noopener">Chat on WhatsApp</a><br><a href="mailto:info@a-transportation.us">Email us</a><br><a href="tel:+13235532021">Call us</a></p></div>
 </div>
 <hr class="foot-div">
@@ -1339,7 +1575,9 @@ function showScreen(id){
   b.classList.toggle("active",b.dataset.nav===id);
  });
  window.scrollTo(0,0);
+ try{history.replaceState(null,'','#'+id);}catch(e){}
 }
+window.addEventListener('DOMContentLoaded',function(){var h=(location.hash||'').slice(1);if(h&&document.getElementById(h)&&document.getElementById(h).classList.contains('screen'))showScreen(h);});
 
 const GALLERIES = {
   "BMW 530e M Sport": [
@@ -1564,6 +1802,7 @@ function setDetailPhoto(src, el){
   if (el) el.classList.add("active");
 }
 
+const VEHICLE_PRICES={"McLaren Artura":875,"Porsche 911 Cabriolet":625,"Lamborghini Huracan EVO":1100,"Lamborghini Urus":900,"Lamborghini Urus 2019":900,"Range Rover Sport":525};
 function selectVehicle(name) {
   chosenVehicle = name;
   const chauffeurOnly = (name === "Mercedes-Benz Sprinter" || name === "Cadillac Escalade" || name === "Rolls-Royce Phantom");
@@ -1583,16 +1822,20 @@ function selectVehicle(name) {
       detailCta.textContent = "Book a Chauffeur →";
       detailCta.setAttribute("onclick", "showScreen('chauffeur')");
     } else {
-      detailCta.textContent = "Request This Vehicle";
+      detailCta.textContent = "Check Availability \u2192";
       detailCta.setAttribute("onclick", "showScreen('booking')");
     }
   }
   const detailNotice = document.getElementById("detailNotice");
   if (detailNotice) {
     detailNotice.textContent = chauffeurOnly
-      ? "Chauffeur service — arranged personally. No booking or payment is processed yet."
-      : "Rental prices and availability will be added later. No booking or payment is processed yet.";
+      ? "Chauffeur service — arranged personally. Request only; we confirm personally before anything is booked."
+      : "Request only — we confirm availability and final price personally before anything is booked. No payment to request.";
   }
+  const dp=document.getElementById("detailPrice");
+  if(dp){const pr=VEHICLE_PRICES[name];dp.textContent=pr?("Starting at $"+pr.toLocaleString()+"/day"):"Request availability";}
+  const dm=document.getElementById("detailMeta");
+  if(dm)dm.textContent=(chauffeurOnly?"Chauffeur only · ":"")+"Beverly Hills \u2022 San Francisco, California";
 
   const cards = document.querySelectorAll(".vehicle");
   let carImage = null;
@@ -2251,6 +2494,13 @@ function checkFlightStatus(){
     .catch(function(){renderFlightMsg('Couldn’t reach the flight tracker right now. Check your connection and try again.');});
 }
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var m=document.getElementById('flightModal');if(m&&m.style.display==='flex')closeFlightModal();}});
+</script>
+
+<script>
+let fleetType='';
+function setFleetType(b){fleetType=b.dataset.type;document.querySelectorAll('#fleetChips .chip').forEach(c=>c.classList.toggle('active',c===b));filterFleet();}
+function filterFleet(){const q=(document.getElementById('fleetSearch').value||'').toLowerCase(),mk=document.getElementById('fleetMake').value,sort=document.getElementById('fleetSort').value,grid=document.getElementById('fleetGrid');let cards=[...grid.querySelectorAll('.fleet-card')];let shown=0;cards.forEach(c=>{const ok=(!q||c.dataset.name.includes(q))&&(!mk||c.dataset.make===mk)&&(!fleetType||c.dataset.type.split(' ').includes(fleetType));c.style.display=ok?'':'none';if(ok)shown++;});if(sort!=='featured'){cards.sort((a,b)=>{const pa=a.dataset.price?+a.dataset.price:(sort==='low'?1e9:-1),pb=b.dataset.price?+b.dataset.price:(sort==='low'?1e9:-1);return sort==='low'?pa-pb:pb-pa;}).forEach(c=>grid.appendChild(c));}document.getElementById('fleetCount').textContent=shown+' vehicle'+(shown===1?'':'s');}
+(function(){const makes=[...new Set([...document.querySelectorAll('.fleet-card')].map(c=>c.dataset.make))].sort(),sel=document.getElementById('fleetMake');makes.forEach(m=>{const o=document.createElement('option');o.value=o.textContent=m;sel.appendChild(o);});filterFleet();})();
 </script>
 </body>
 </html>
