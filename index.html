@@ -463,6 +463,11 @@ input,select {
 .detail-wrap{padding:0 20px 90px}.detail-price{color:#e8bb75;font-size:24px;font-weight:bold;margin:6px 0}
 .included{border:1px solid #2b251c;border-radius:14px;padding:16px 18px;margin:16px 0;background:#111}.included li{margin:8px 0;color:#ccc}
 .faq-group{letter-spacing:3px;color:#d4af77;font-size:11px;margin:26px 0 8px}
+
+.partner-card{border:1px solid #2b251c;border-radius:16px;padding:20px 18px;margin:14px 0;background:#111}
+.partner-card .num{color:#d4af77;letter-spacing:3px;font-size:11px}
+.partner-card h3{margin:10px 0 8px;font-size:21px}
+.partner-apply{background:none;border:0;border-bottom:1px solid #d4af77;color:#e8bb75;letter-spacing:2px;font-size:11px;padding:6px 0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -477,6 +482,7 @@ input,select {
   <button onclick="showScreen('chauffeur'); document.getElementById('navMenu').hidden=true">Chauffeur</button>
   <button onclick="showScreen('booking'); document.getElementById('navMenu').hidden=true">Booking</button>
   <button onclick="showScreen('faqScreen'); document.getElementById('navMenu').hidden=true">FAQ</button>
+  <button onclick="showScreen('partnerships'); document.getElementById('navMenu').hidden=true">Partnerships</button>
   <button onclick="showScreen('account'); document.getElementById('navMenu').hidden=true">Account</button>
 </div>
   <style>
@@ -1492,6 +1498,64 @@ input,select {
 </div>
 </div>
 
+
+<!-- PARTNERSHIPS (separate screen) -->
+<div class="screen" id="partnerships"><button class="back-btn" onclick="showScreen('home')">← Back</button><div class="content">
+<div class="eyebrow">PARTNER PROGRAM</div>
+<h2>Your clients.<br><span style="color:#e8bb75">Handled personally.</span></h2>
+<p class="muted">Bring your clients to A Transportation for luxury rentals, chauffeur service and private flights in Beverly Hills, Los Angeles, San Francisco and across California. Approved partners earn <b style="color:#e8bb75">10% commission</b> on confirmed bookings credited to their partner code.</p>
+<button class="gold" onclick="partnerApply('')">Apply to Partner →</button>
+<p class="muted" style="font-size:12px;margin-top:12px">Beverly Hills • San Francisco, California &nbsp;·&nbsp; One personal contact &nbsp;·&nbsp; Reviewed personally</p>
+
+<h2 style="margin-top:34px">WHO WE PARTNER WITH</h2>
+<div class="partner-card"><div class="num">01</div><h3>Travel Advisors</h3><p class="muted">Cars, chauffeurs and flights for your clients, arranged under your name — with commission on every confirmed booking.</p><button class="partner-apply" onclick="partnerApply('Travel Advisor / Agency')">APPLY AS AN ADVISOR</button></div>
+<div class="partner-card"><div class="num">02</div><h3>Concierges</h3><p class="muted">Hotel and private concierges: the right vehicle for your guests, delivered where they need it, discreetly.</p><button class="partner-apply" onclick="partnerApply('Hotel or Private Concierge')">APPLY AS A CONCIERGE</button></div>
+<div class="partner-card"><div class="num">03</div><h3>Event Planners</h3><p class="muted">Transportation for talent, guests and crews — from one car to a full event movement plan.</p><button class="partner-apply" onclick="partnerApply('Event or Production Planner')">APPLY AS A PLANNER</button></div>
+<div class="partner-card"><div class="num">04</div><h3>Family Offices</h3><p class="muted">Family offices and executive assistants: one call, handled quietly, for principals and their families.</p><button class="partner-apply" onclick="partnerApply('Family Office / Executive Assistant')">APPLY AS A FAMILY OFFICE</button></div>
+
+<h2 style="margin-top:34px">HOW IT WORKS</h2>
+<div class="steps">
+<div class="step"><span class="num">1</span><div><h3>Apply</h3><p class="muted">Tell us about your business and your clients.</p></div></div>
+<div class="step"><span class="num">2</span><div><h3>Get your partner code</h3><p class="muted">Approved partners receive their own code and terms in writing.</p></div></div>
+<div class="step"><span class="num">3</span><div><h3>Earn 10%</h3><p class="muted">Bookings made with your code are credited to you — 10% commission on confirmed bookings.</p></div></div>
+</div>
+
+<h2 style="margin-top:34px" id="partnerApplyTitle">APPLY TO PARTNER</h2>
+<p class="muted">Reviewed personally by Armando Nero, Founder &amp; CEO. We reply with your partner code and terms.</p>
+<form id="partnerForm" action="https://formspree.io/f/mwllabjn" method="POST" style="text-align:left;margin-top:18px">
+<input type="hidden" name="_subject" value="Partner application — A Transportation website">
+<input type="hidden" name="form_type" value="Partnership application">
+<div class="field"><label>Which best describes you?</label>
+<select name="partner_type" id="partnerType" required>
+<option value="">Choose one</option>
+<option>Travel Advisor / Agency</option>
+<option>Hotel or Private Concierge</option>
+<option>Event or Production Planner</option>
+<option>Family Office / Executive Assistant</option>
+<option>Other</option>
+</select></div>
+<div class="field"><label>Your name</label><input name="name" required autocomplete="name" placeholder="Full name"></div>
+<div class="field"><label>Company</label><input name="company" autocomplete="organization" placeholder="Company / agency"></div>
+<div class="field"><label>Email</label><input name="email" type="email" required autocomplete="email" placeholder="Your email"></div>
+<div class="field"><label>Phone</label><input name="phone" type="tel" autocomplete="tel" placeholder="Your phone"></div>
+<div class="field"><label>City / area you serve</label><input name="area" placeholder="Example: Beverly Hills, San Francisco"></div>
+<div class="field"><label>About your clients</label><input name="message" placeholder="What do your clients usually need? — optional"></div>
+<button class="gold" type="submit" style="width:100%">Apply to Partner</button>
+<p id="partnerStatus" role="status" style="display:none;margin-top:14px;text-align:center"></p>
+<p class="muted" style="font-size:11px;text-align:center;margin-top:10px">Strictly confidential. No payment to apply.</p>
+</form>
+<script>
+function partnerApply(type){var sel=document.getElementById('partnerType');if(sel&&type)sel.value=type;var t=document.getElementById('partnerApplyTitle');if(t)t.scrollIntoView({behavior:'smooth'});}
+(function(){var f=document.getElementById('partnerForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]'),st=document.getElementById('partnerStatus');b.disabled=true;b.textContent='Sending...';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error('send failed');f.reset();st.style.display='block';st.style.color='#c9a45c';st.textContent='Thank you. Your application was received — we will reply personally.';b.textContent='Application Sent';}).catch(function(){st.style.display='block';st.style.color='#fff';st.textContent='Something went wrong. Please email info@a-transportation.us or call (323) 553-2021.';b.disabled=false;b.textContent='Apply to Partner';});});})();
+</script>
+
+<h2 style="margin-top:34px">QUESTIONS</h2>
+<div class="qa"><h3>How is a booking credited to me?</h3><p class="muted">Your client books with your partner code, or you book for them — either way the booking is credited to you.</p></div>
+<div class="qa"><h3>How much do I earn?</h3><p class="muted">10% commission on confirmed bookings credited to your code. Full terms are confirmed in writing when you are approved.</p></div>
+<div class="qa"><h3>Which areas do you cover?</h3><p class="muted">Beverly Hills, Los Angeles, San Francisco and all of California.</p></div>
+<button class="outline" onclick="showScreen('vehicles')" style="margin-top:14px">See Cars &amp; Prices →</button>
+</div></div>
+
 <!-- ACCOUNT -->
 <div class="screen" id="account">
 <div class="content">
@@ -1522,7 +1586,7 @@ input,select {
 </div>
 <div class="foot-cols">
 <div><h4>WHERE WE DRIVE</h4><p>Los Angeles<br>Beverly Hills<br>San Francisco<br>All of California</p></div>
-<div><h4>EXPLORE</h4><p><a href="#" onclick="showScreen('vehicles');return false;">Our Vehicles</a><br><a href="#" onclick="showScreen('booking');return false;">Request availability</a><br><a href="#" onclick="showScreen('chauffeur');return false;">Chauffeur</a><br><a href="#" onclick="showScreen('faqScreen');return false;">Good to Know / FAQ</a><br><a href="#" onclick="showScreen('home');document.getElementById('story').scrollIntoView();return false;">Our Story</a></p></div>
+<div><h4>EXPLORE</h4><p><a href="#" onclick="showScreen('vehicles');return false;">Our Vehicles</a><br><a href="#" onclick="showScreen('booking');return false;">Request availability</a><br><a href="#" onclick="showScreen('chauffeur');return false;">Chauffeur</a><br><a href="#" onclick="showScreen('faqScreen');return false;">Good to Know / FAQ</a><br><a href="#" onclick="showScreen('partnerships');return false;">Partnerships</a><br><a href="#" onclick="showScreen('home');document.getElementById('story').scrollIntoView();return false;">Our Story</a></p></div>
 <div><h4>CONTACT</h4><p><a href="https://wa.me/13235532021" target="_blank" rel="noopener">Chat on WhatsApp</a><br><a href="mailto:info@a-transportation.us">Email us</a><br><a href="tel:+13235532021">Call us</a></p></div>
 </div>
 <hr class="foot-div">
