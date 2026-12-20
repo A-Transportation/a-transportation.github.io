@@ -574,6 +574,15 @@ footer a{color:#d8d2c7}
 .pick-card img{width:100%!important}
 </style>
 
+<style id="pay-badges-booking-only-dec19">
+/* Armando Dec 19 2026: Pay badges small, booking page only.
+   Hard guard: badges + note can only display inside the active booking screen,
+   even though all screens share one HTML file. */
+.pay-badges,.pay-note{display:none!important}
+#booking.active .pay-badges{display:flex!important}
+#booking.active .pay-note{display:block!important}
+</style>
+
 </head>
 <body>
 
@@ -1519,7 +1528,7 @@ footer a{color:#d8d2c7}
 <div class="notice" id="selection">No vehicle selected.</div>
 <p class="muted">No payment to request. We review your dates, confirm availability personally, then send a secure Stripe payment link.</p>
 <div class="pay-badges" style="justify-content:flex-start"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
-<p class="muted" style="font-size:11px">Pay over time on eligible bookings, subject to approval. Terms shown at checkout.</p>
+<p class="muted pay-note" style="font-size:11px">Pay over time on eligible bookings, subject to approval. Terms shown at checkout.</p>
 <h3 style="margin-top:18px;">Choose your vehicle</h3>
 <div class="pick-grid" id="rentalPickGrid">
   <div class="pick-card" data-vehicle="BMW 530e M Sport" onclick="pickRentalVehicle('BMW 530e M Sport')"><img src="images/bmw-front-threequarter.jpg" alt="BMW 530e M Sport"><div>BMW 530e M Sport</div></div>
