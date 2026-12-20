@@ -446,8 +446,8 @@ input,select {
 @media (max-width:340px){.booking-dates{grid-template-columns:minmax(0,1fr)}}
 .pay-later{text-align:center;margin:18px 0 4px}
 .pay-later .pay-title{letter-spacing:3px;font-size:10px;color:#d4af77}
-.pay-badges{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0}
-.pay-badge{border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px}
+.pay-badges{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+.pay-badge{border-radius:999px;padding:4px 10px;font-weight:800;font-size:11px;line-height:1.2}
 .pay-klarna{background:#ffb3c7;color:#17120f}.pay-affirm{background:#fff;color:#0a0a23}.pay-afterpay{background:#b2fce4;color:#0a2e22}
 .price-line{color:#e8bb75;font-weight:bold;margin:8px 0;font-size:15px}
 .price-line small{color:#a5a6aa;font-weight:normal}
@@ -563,6 +563,17 @@ footer a{color:#d8d2c7}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 
+<style id="cars-single-column-dec19">
+/* Armando Dec 19 2026: cars one under the other, one scrolling pile, all screens. Preview only. */
+#fleetGrid,.pick-grid,.tiles{display:grid!important;grid-template-columns:minmax(0,1fr)!important}
+#fleetGrid{gap:20px!important}
+.pick-grid{gap:14px!important}
+.tiles{gap:18px!important}
+#fleetGrid>.fleet-card,.pick-grid>.pick-card,.tiles>.tile,.vehicle{width:100%!important;max-width:100%!important;min-width:0!important}
+#fleetGrid>.fleet-card{margin-bottom:0!important}
+.pick-card img{width:100%!important}
+</style>
+
 </head>
 <body>
 
@@ -662,12 +673,6 @@ footer a{color:#d8d2c7}
 <h3>DELIVERED TO YOUR DOOR</h3>
 <p class="muted">Your vehicle, at your hotel, home, or the airport — on your schedule.</p>
 </div>
-<section class="pay-band">
-<h2>Drive now. Pay over time.</h2>
-<p class="muted">Split an eligible rental or chauffeur booking into smaller payments at checkout.</p>
-<div class="pay-badges"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
-<p class="muted" style="font-size:11px">Third-party plans, subject to approval. Terms shown at Stripe checkout.</p>
-<button class="gold" onclick="showScreen('vehicles')">See Cars &amp; Prices</button></section>
 <h2>Most Requested</h2>
 <div class="price-row"><span>Lamborghini Urus</span><b>from $900/day</b></div>
 <div class="price-row"><span>Lamborghini Huracan EVO</span><b>from $1,100/day</b></div>
@@ -745,7 +750,7 @@ footer a{color:#d8d2c7}
 <div class="qa"><h3>Which areas do you serve?</h3><p class="muted">Beverly Hills, Los Angeles, San Francisco, and all of California — for airport transfers and private rides.</p></div>
 <div class="qa"><h3>How do I request a booking?</h3><p class="muted">Choose a car and share your date, time, pickup location, and destination. For airport trips, add your flight details and number of passengers.</p></div>
 <div class="qa"><h3>Is my booking confirmed straight away?</h3><p class="muted">No. Every request is reviewed first, and we confirm availability before anything is booked.</p></div>
-<div class="qa"><h3>How do I pay?</h3><p class="muted">Secure card payments are accepted — Visa, Mastercard, and American Express, processed securely by Stripe. You can also pay over time with Klarna, Affirm, or Afterpay on eligible bookings, subject to approval. Once your booking is confirmed, we will send you a secure Stripe payment link and the options will appear at checkout.</p></div>
+<div class="qa"><h3>How do I pay?</h3><p class="muted">Secure card payments are accepted — Visa, Mastercard, and American Express, processed securely by Stripe. Once your booking is confirmed, we will send you a secure Stripe payment link and the options will appear at checkout.</p></div>
 <div class="faq-group">RENTAL REQUIREMENTS</div>
 <div class="qa"><h3>What do I need to rent?</h3><p class="muted">Drivers must be 21 or older with a valid driver's license and full-coverage insurance. We verify details before the rental, and a signed agreement and refundable security deposit apply.</p></div>
 <div class="qa"><h3>How much is the deposit?</h3><p class="muted">Most cars are $1,000. Select high-end cars are $2,000. Your exact deposit is confirmed in your quote before you pay anything.</p></div>
@@ -801,7 +806,7 @@ footer a{color:#d8d2c7}
 
 <div class="vehicle"> 
 <div class="vehicle-art" style="height:auto;"><img src="web/mclaren-artura/mclaren-artura-main.jpg" style="width:100%;height:auto;display:block;border-radius:12px;"></div><div class="vehicle-info"><h3>McLaren Artura</h3>
-<div class="price-line">Starting at $875/day <small>· pay over time available</small></div><div class="muted">Black · Luxury Convertible Supercar</div>
+<div class="price-line">Starting at $875/day</div><div class="muted">Black · Luxury Convertible Supercar</div>
 <div class="features"><span>Automatic</span><span>Convertible</span><span>Supercar</span></div>
 <button class="outline" onclick="selectVehicle('McLaren Artura')">View Vehicle</button>
 </div>
@@ -816,7 +821,7 @@ footer a{color:#d8d2c7}
 <div class="vehicles-hero"><div class="eyebrow">— VEHICLES —</div><h2>Luxury vehicles,<br><span style="color:#d4af77">delivered to your door.</span></h2><p class="muted">Beverly Hills • San Francisco, California<br>Drive yourself or be driven.</p></div>
 <!-- BOOKING / CHECK AVAILABILITY -->
 <section class="booking-card" id="check-availability" aria-label="Check availability">
-<h2>Drive now. Pay over time.</h2>
+<h2>Check Availability</h2>
 <p class="muted" style="text-align:center">Luxury vehicles, delivered to your door.<br>Beverly Hills &bull; San Francisco, California</p>
 <form id="availabilityForm" action="https://formspree.io/f/mwllabjn" method="POST">
 <input type="hidden" name="_subject" value="Check availability — A Transportation website">
@@ -881,10 +886,6 @@ footer a{color:#d8d2c7}
 <p id="availabilityStatus" role="status" style="display:none;margin-top:14px;text-align:center"></p>
 </form>
 <p class="muted" style="text-align:center;margin-top:12px">21+ &bull; Valid driver&rsquo;s license &bull; Full coverage insurance required<br>Request only — we confirm availability personally before anything is booked.</p>
-<div class="pay-later"><div class="pay-title">PAY LATER WITH</div>
-<div class="pay-badges"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
-<p class="muted">Book now, pay over time. Split your rental or chauffeur into smaller payments at checkout with Klarna, Affirm, or Afterpay via our secure Stripe payment link.</p>
-<p class="muted" style="font-size:11px">Payment plans are offered by third-party providers on eligible bookings, subject to approval. Terms shown at checkout.</p></div>
 </section>
 <script>
 (function(){var f=document.getElementById('availabilityForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]'),st=document.getElementById('availabilityStatus');b.disabled=true;b.textContent='Sending...';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error('send failed');f.reset();st.style.display='block';st.style.color='#c9a45c';st.textContent='Thank you. We received your request and will reply personally.';b.textContent='Request Sent';}).catch(function(){st.style.display='block';st.style.color='#fff';st.textContent='Something went wrong. Please call (323) 553-2021 or chat on WhatsApp.';b.disabled=false;b.innerHTML='CHECK AVAILABILITY &rarr;';});});})();
@@ -894,7 +895,7 @@ footer a{color:#d8d2c7}
 <div class="benefit"><b>DELIVERED TO YOU</b><span>Residence, hotel, airport or private terminal</span></div>
 <div class="benefit"><b>SELF-DRIVE OR CHAUFFEUR</b><span>Drive yourself, or let us drive</span></div>
 <div class="benefit"><b>PERSONAL REPLY</b><span>Real people confirm every request</span></div>
-<div class="benefit"><b>PAY OVER TIME</b><span>Klarna, Affirm &amp; Afterpay on eligible bookings</span></div>
+<div class="benefit"><b>PERSONAL QUOTE</b><span>Final price confirmed before booking</span></div>
 </div>
 <p class="muted" style="text-align:center;">Cars marked <span style="color:#b9975b;">CHAUFFEUR ONLY</span> come with a driver.</p>
 <div class="fleet-tools" aria-label="Search the fleet">
@@ -946,7 +947,7 @@ footer a{color:#d8d2c7}
   </div>
   <div class="vehicle-info">
     <h3>McLaren Artura</h3>
-<div class="price-line">Starting at $875/day <small>· pay over time available</small></div>
+<div class="price-line">Starting at $875/day</div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">Black · Luxury Convertible Supercar</p>
     <div class="features">
@@ -962,7 +963,7 @@ footer a{color:#d8d2c7}
   </div>
   <div class="vehicle-info">
     <h3>Porsche 911 Cabriolet</h3>
-<div class="price-line">Starting at $625/day <small>· pay over time available</small></div>
+<div class="price-line">Starting at $625/day</div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">Blue · Luxury Convertible Sports Car</p>
     <div class="features">
@@ -994,7 +995,7 @@ footer a{color:#d8d2c7}
   </div>
   <div class="vehicle-info">
     <h3>Lamborghini Huracan EVO</h3>
-<div class="price-line">Starting at $1,100/day <small>· pay over time available</small></div>
+<div class="price-line">Starting at $1,100/day</div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2021 · Black · Luxury Convertible Supercar</p>
     <div class="features">
@@ -1026,7 +1027,7 @@ footer a{color:#d8d2c7}
   </div>
   <div class="vehicle-info">
     <h3>Lamborghini Urus</h3>
-<div class="price-line">Starting at $900/day <small>· pay over time available</small></div>
+<div class="price-line">Starting at $900/day</div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">Black · Red Interior · Luxury SUV</p>
     <div class="features">
@@ -1042,7 +1043,7 @@ footer a{color:#d8d2c7}
   </div>
   <div class="vehicle-info">
     <h3>Lamborghini Urus 2019</h3>
-<div class="price-line">Starting at $900/day <small>· pay over time available</small></div>
+<div class="price-line">Starting at $900/day</div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2019 · Black · Luxury SUV</p>
     <div class="features">
@@ -1074,7 +1075,7 @@ footer a{color:#d8d2c7}
   </div>
   <div class="vehicle-info">
     <h3>Range Rover Sport</h3>
-<div class="price-line">Starting at $525/day <small>· pay over time available</small></div>
+<div class="price-line">Starting at $525/day</div>
     <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">RENTAL</span>
     <p class="muted">2024 · Black · Luxury SUV</p>
     <div class="features">
@@ -1225,7 +1226,7 @@ footer a{color:#d8d2c7}
 </div>
 <section class="price-list" id="price-list">
 <h2>Starting Prices</h2>
-<p class="muted">Starting at prices per day. Final price depends on dates, delivery, miles, deposit and availability — we confirm personally before booking. Pay over time with Klarna, Affirm, or Afterpay on eligible bookings, subject to approval.</p>
+<p class="muted">Starting at prices per day. Final price depends on dates, delivery, miles, deposit and availability — we confirm personally before booking.</p>
 <div class="price-row"><span>2022 Lamborghini Urus (Matte Black)</span><b>from $900/day</b></div>
 <div class="price-row"><span>2024 Lamborghini Urus Performante (Blue)</span><b>from $1,100/day</b></div>
 <div class="price-row"><span>2024 Lamborghini Tecnica 60th (Purple)</span><b>from $1,300/day</b></div>
@@ -1284,7 +1285,6 @@ footer a{color:#d8d2c7}
 <h2 id="detailName">BMW 530e M Sport</h2>
 <div class="detail-price" id="detailPrice">Request availability</div>
 <p class="muted" id="detailMeta">Beverly Hills • San Francisco, California</p>
-<div class="pay-badges" style="justify-content:flex-start"><span class="pay-badge pay-klarna">Klarna</span><span class="pay-badge pay-affirm">affirm</span><span class="pay-badge pay-afterpay">afterpay</span></div>
 <div class="notice" id="detailNotice">Request only — we confirm availability and final price personally before anything is booked. No payment to request.</div>
 <div class="included"><b style="color:#e8bb75;letter-spacing:2px;font-size:11px">GOOD TO KNOW</b>
 <ul>
@@ -1292,7 +1292,6 @@ footer a{color:#d8d2c7}
 <li>100 miles/day included on most rentals</li>
 <li>Refundable deposit confirmed in your quote ($1,000 most cars)</li>
 <li>Delivery to residence, hotel, airport or private terminal available</li>
-<li>Pay over time on eligible bookings, subject to approval</li>
 </ul></div>
 <button class="gold" id="detailCta" onclick="showScreen('booking')">Check Availability →</button>
 <button class="outline" onclick="showScreen('vehicles')" style="margin-top:10px">See Similar Cars</button>
@@ -1307,7 +1306,7 @@ footer a{color:#d8d2c7}
 <p class="muted">Airport transfers, evenings out, events and full days — arranged personally in Beverly Hills, Los Angeles, San Francisco and across California.</p>
 <div class="benefits">
 <div class="benefit"><b>PERSONAL REPLY</b><span>Every trip confirmed by our team</span></div>
-<div class="benefit"><b>PAY OVER TIME</b><span>Klarna, Affirm &amp; Afterpay on eligible bookings</span></div>
+<div class="benefit"><b>PERSONAL QUOTE</b><span>Final price confirmed before booking</span></div>
 </div>
 
 <div class="tabs">
