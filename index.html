@@ -583,6 +583,15 @@ footer a{color:#d8d2c7}
 #booking.active .pay-note{display:block!important}
 </style>
 
+
+<style id="card-clip-fix-dec20">
+/* Dec 20 2026: Fly Private / Group Travel card text must wrap inside the card on mobile. */
+.tile{width:100%;max-width:100%;min-width:0}
+.tile-body{min-width:0;overflow-wrap:break-word}
+.tile p{white-space:normal;overflow-wrap:break-word;word-break:normal}
+.tile button{white-space:normal;text-align:left;max-width:100%}
+@media(max-width:640px){.tile-body{padding:20px}}
+</style>
 </head>
 <body>
 
