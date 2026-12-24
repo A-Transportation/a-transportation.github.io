@@ -850,6 +850,7 @@ footer a{color:#d8d2c7}
 </div>
 <label for="bkVehicle">Vehicle</label>
 <select id="bkVehicle" name="vehicle" required><option value="">Any vehicle / help me choose</option>
+<option value="Lamborghini Temerario (Yellow, Miami) — request availability">Lamborghini Temerario (Yellow, Miami) — request availability</option>
 <option value="2022 Lamborghini Urus (Matte Black) — from $900/day">2022 Lamborghini Urus (Matte Black) — from $900/day</option>
 <option value="2024 Lamborghini Urus Performante (Blue) — from $1,100/day">2024 Lamborghini Urus Performante (Blue) — from $1,100/day</option>
 <option value="2024 Lamborghini Tecnica 60th (Purple) — from $1,300/day">2024 Lamborghini Tecnica 60th (Purple) — from $1,300/day</option>
@@ -959,7 +960,23 @@ footer a{color:#d8d2c7}
       .pick-card.selected{border-color:#b9975b;box-shadow:0 0 0 1px #b9975b;}
     </style>
 
-    <div class="vehicle fleet-card" data-name="mclaren artura" data-make="McLaren" data-type="supercar luxury" data-price="875">
+    <div class="vehicle fleet-card" data-name="lamborghini temerario miami" data-make="Lamborghini" data-type="supercar luxury" data-price="">
+  <div class="vehicle-art">
+    <img src="web/lamborghini-temerario-miami/temerario-main.jpg" alt="Lamborghini Temerario Miami" style="object-position:center;">
+  </div>
+  <div class="vehicle-info">
+    <h3>Lamborghini Temerario</h3>
+<div class="price-line">Request availability <small>· price confirmed per date</small></div>
+    <span style="display:inline-block;margin:2px 0 8px;padding:3px 10px;border:1px solid #555;border-radius:20px;font-size:11px;letter-spacing:2px;color:#ccc;">MIAMI RENTAL</span>
+    <p class="muted">Yellow · Miami · Luxury Supercar</p>
+    <div class="features">
+      <span>Automatic</span><span>Supercar</span><span>Miami</span>
+    </div>
+    <button class="gold" onclick="selectVehicle('Lamborghini Temerario')">View Details</button>
+  </div>
+</div>
+
+<div class="vehicle fleet-card" data-name="mclaren artura" data-make="McLaren" data-type="supercar luxury" data-price="875">
   <div class="vehicle-art">
     <img src="web/mclaren-artura/mclaren-artura-main.jpg" alt="McLaren Artura">
   </div>
@@ -1946,6 +1963,18 @@ const GALLERIES = {
   "web/jeep-wrangler-2022/jeep-cockpit.jpg",
   "web/jeep-wrangler-2022/jeep-dash.jpg",
   "web/jeep-wrangler-2022/jeep-wheel.jpg"
+  ]  ,
+  "Lamborghini Temerario": [
+  "web/lamborghini-temerario-miami/temerario-main.jpg",
+  "web/lamborghini-temerario-miami/temerario-side.jpg",
+  "web/lamborghini-temerario-miami/temerario-rear-full.jpg",
+  "web/lamborghini-temerario-miami/temerario-rear.jpg",
+  "web/lamborghini-temerario-miami/temerario-wheel.jpg",
+  "web/lamborghini-temerario-miami/temerario-sill.jpg",
+  "web/lamborghini-temerario-miami/temerario-screen.jpg",
+  "web/lamborghini-temerario-miami/temerario-dash.jpg",
+  "web/lamborghini-temerario-miami/temerario-engine.jpg",
+  "web/lamborghini-temerario-miami/temerario-exhaust.jpg"
   ]
 };
 function setDetailPhoto(src, el){
@@ -1988,7 +2017,7 @@ function selectVehicle(name) {
   const dp=document.getElementById("detailPrice");
   if(dp){const pr=VEHICLE_PRICES[name];dp.textContent=pr?("Starting at $"+pr.toLocaleString()+"/day"):"Request availability";}
   const dm=document.getElementById("detailMeta");
-  if(dm)dm.textContent=chauffeurOnly?"Chauffeur only · Los Angeles / Beverly Hills \u2022 San Francisco":"Rentals: Los Angeles \u2022 Miami";
+  if(dm)dm.textContent=chauffeurOnly?"Chauffeur only · Los Angeles / Beverly Hills \u2022 San Francisco":(name==="Lamborghini Temerario"?"Miami Rental · Price confirmed per date":"Rentals: Los Angeles \u2022 Miami");
 
   const cards = document.querySelectorAll(".vehicle");
   let carImage = null;
