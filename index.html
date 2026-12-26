@@ -592,6 +592,16 @@ footer a{color:#d8d2c7}
 .tile button{white-space:normal;text-align:left;max-width:100%}
 @media(max-width:640px){.tile-body{padding:20px}}
 </style>
+<style id="laptop-crop-fix-dec26">
+/* Dec 26 2026: laptop cards were full-width x 230px, cropping portrait/square photos to a strip.
+   Desktop: two cards side by side, taller 4:3 photo area, car-centered crop. Mobile unchanged. */
+@media(min-width:641px){
+  .tiles{grid-template-columns:1fr 1fr!important}
+  .tiles .tile-art{height:auto!important;aspect-ratio:4/3}
+  .tiles .tile:nth-child(1) .tile-art img{object-position:center 58%!important}
+  .tiles .tile:nth-child(2) .tile-art img{object-position:center 42%!important}
+}
+</style>
 </head>
 <body>
 
