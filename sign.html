@@ -12,6 +12,7 @@
 <link rel="apple-touch-icon" href="logo-a-tile.png">
 <style>
   * { box-sizing: border-box; }
+  :root { --vw: 100dvw; --vh: 100dvh; }
   html, body { margin: 0; min-height: 100%; background: #000; }
   body {
     color: #fff;
@@ -59,7 +60,7 @@
   #sign { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
   body.rotated #sign {
     position: fixed; top: 50%; left: 50%;
-    width: 100dvh; height: 100dvw;
+    width: var(--vh); height: var(--vw);
     transform: translate(-50%, -50%) rotate(90deg);
   }
   body.rotated .logo { height: min(34vw, 300px); max-width: 72vh; }
@@ -91,18 +92,29 @@
   var nameEl = document.getElementById('name');
   var input = document.getElementById('input');
 
+  function viewport() {
+    var vv = window.visualViewport;
+    return {
+      w: vv ? vv.width : window.innerWidth,
+      h: vv ? vv.height : window.innerHeight
+    };
+  }
+
   function fitName() {
+    var vp = viewport();
+    document.documentElement.style.setProperty('--vw', vp.w + 'px');
+    document.documentElement.style.setProperty('--vh', vp.h + 'px');
     var rotated = document.body.classList.contains('rotated');
-    var effW = rotated ? window.innerHeight : window.innerWidth;
-    var effH = rotated ? window.innerWidth : window.innerHeight;
+    var effW = rotated ? vp.h : vp.w;
+    var effH = rotated ? vp.w : vp.h;
     var showing = document.body.classList.contains('showing');
-    var size = Math.min(effW * 0.18, effH * (showing ? 0.40 : 0.30));
+    var size = Math.min(effW * 0.16, effH * (showing ? 0.36 : 0.27));
     nameEl.style.fontSize = size + 'px';
-    while (nameEl.scrollWidth < effW * 0.90 && size < effH * (showing ? 0.42 : 0.32)) {
+    while (nameEl.scrollWidth < effW * 0.84 && size < effH * (showing ? 0.38 : 0.29)) {
       size += 4;
       nameEl.style.fontSize = size + 'px';
     }
-    while (nameEl.scrollWidth > effW * 0.96 && size > 24) {
+    while (nameEl.scrollWidth > effW * 0.92 && size > 24) {
       size -= 4;
       nameEl.style.fontSize = size + 'px';
     }
@@ -135,6 +147,7 @@
   });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') showSign(); });
   window.addEventListener('resize', fitName);
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', fitName);
   fitName();
 </script>
 </body>
