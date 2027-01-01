@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<title>A Transportation — Driver Sign</title>
+<link rel="icon" href="logo-a-tile.png">
+<link rel="apple-touch-icon" href="logo-a-tile.png">
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; min-height: 100%; background: #000; }
+  body {
+    color: #fff;
+    font-family: Arial, Helvetica, sans-serif;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 20px 96px;
+  }
+  .logo { height: min(34vh, 300px); max-width: 72vw; object-fit: contain; }
+  .wordmark { letter-spacing: .45em; text-indent: .45em; font-size: clamp(13px, 2.4vw, 26px); margin-top: 6px; }
+  .line { width: min(320px, 45vw); height: 3px; background: #fff; margin: clamp(20px, 4vh, 40px) auto; }
+  #name {
+    font-size: 18vw;
+    font-weight: 700;
+    line-height: 1.02;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    max-width: 96vw;
+  }
+  .welcome { margin-top: clamp(20px, 4vh, 40px); letter-spacing: .45em; text-indent: .45em; color: #ccc; font-size: clamp(14px, 2.6vw, 30px); }
+  #controls {
+    position: fixed;
+    left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom));
+    display: flex; gap: 10px; justify-content: center;
+    transition: opacity .4s ease;
+  }
+  #controls input {
+    min-width: 0; flex: 1; max-width: 380px;
+    font-size: 20px; padding: 15px 16px;
+    border-radius: 12px; border: 1px solid #555;
+    background: #111; color: #fff; text-transform: uppercase;
+  }
+  #controls button {
+    font-size: 18px; font-weight: 700; padding: 15px 22px;
+    border-radius: 12px; border: 0; background: #fff; color: #000;
+  }
+  body.showing #controls { opacity: .07; }
+  body.showing #controls:hover, body.showing #controls:focus-within { opacity: 1; }
+</style>
+</head>
+<body>
+  <img class="logo" src="logo-a-white.png" alt="A Transportation">
+  <div class="wordmark">TRANSPORTATION</div>
+  <div class="line"></div>
+  <div id="name">TAYLOR</div>
+  <div class="welcome">WELCOME</div>
+
+  <div id="controls">
+    <input id="input" placeholder="Client last name" autocomplete="off" autocapitalize="characters">
+    <button id="show" type="button">Show sign</button>
+  </div>
+
+<script>
+  var nameEl = document.getElementById('name');
+  var input = document.getElementById('input');
+
+  function fitName() {
+    var size = Math.min(window.innerWidth * 0.18, window.innerHeight * 0.30);
+    nameEl.style.fontSize = size + 'px';
+    while (nameEl.scrollWidth > window.innerWidth * 0.96 && size > 24) {
+      size -= 4;
+      nameEl.style.fontSize = size + 'px';
+    }
+  }
+
+  function showSign() {
+    var value = input.value.trim().toUpperCase();
+    if (value) nameEl.textContent = value;
+    document.body.classList.add('showing');
+    input.blur();
+    fitName();
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(function () {});
+    }
+    if (navigator.wakeLock) {
+      navigator.wakeLock.request('screen').catch(function () {});
+    }
+  }
+
+  document.getElementById('show').addEventListener('click', showSign);
+  input.addEventListener('keydown', function (e) { if (e.key === 'Enter') showSign(); });
+  window.addEventListener('resize', fitName);
+  fitName();
+</script>
+</body>
+</html>
