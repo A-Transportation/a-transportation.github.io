@@ -56,17 +56,31 @@
   }
   body.showing #controls { opacity: .07; }
   body.showing #controls:hover, body.showing #controls:focus-within { opacity: 1; }
+  #sign { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+  body.rotated #sign {
+    position: fixed; top: 50%; left: 50%;
+    width: 100dvh; height: 100dvw;
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  body.rotated .logo { height: min(34vw, 300px); max-width: 72vh; }
+  body.rotated .wordmark { font-size: clamp(13px, 2.4vh, 26px); }
+  body.rotated .line { width: min(320px, 45vh); margin: clamp(14px, 4vw, 40px) auto; }
+  body.rotated .welcome { margin-top: clamp(14px, 4vw, 40px); font-size: clamp(14px, 2.6vh, 30px); }
+  #rotate { background: #222 !important; color: #fff !important; border: 1px solid #555 !important; }
 </style>
 </head>
 <body>
-  <img class="logo" src="logo-a-white.png" alt="A Transportation">
-  <div class="wordmark">TRANSPORTATION</div>
-  <div class="line"></div>
-  <div id="name">TAYLOR</div>
-  <div class="welcome">WELCOME</div>
+  <div id="sign">
+    <img class="logo" src="logo-a-white.png" alt="A Transportation">
+    <div class="wordmark">TRANSPORTATION</div>
+    <div class="line"></div>
+    <div id="name">TAYLOR</div>
+    <div class="welcome">WELCOME</div>
+  </div>
 
   <div id="controls">
     <input id="input" placeholder="Client last name" autocomplete="off" autocapitalize="characters">
+    <button id="rotate" type="button">Rotate</button>
     <button id="show" type="button">Show sign</button>
   </div>
 
@@ -75,9 +89,12 @@
   var input = document.getElementById('input');
 
   function fitName() {
-    var size = Math.min(window.innerWidth * 0.18, window.innerHeight * 0.30);
+    var rotated = document.body.classList.contains('rotated');
+    var effW = rotated ? window.innerHeight : window.innerWidth;
+    var effH = rotated ? window.innerWidth : window.innerHeight;
+    var size = Math.min(effW * 0.18, effH * 0.30);
     nameEl.style.fontSize = size + 'px';
-    while (nameEl.scrollWidth > window.innerWidth * 0.96 && size > 24) {
+    while (nameEl.scrollWidth > effW * 0.96 && size > 24) {
       size -= 4;
       nameEl.style.fontSize = size + 'px';
     }
@@ -98,6 +115,10 @@
   }
 
   document.getElementById('show').addEventListener('click', showSign);
+  document.getElementById('rotate').addEventListener('click', function () {
+    document.body.classList.toggle('rotated');
+    fitName();
+  });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') showSign(); });
   window.addEventListener('resize', fitName);
   fitName();
