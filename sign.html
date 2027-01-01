@@ -98,7 +98,6 @@
 
   <div id="controls">
     <input id="input" placeholder="Client last name" autocomplete="off" autocapitalize="characters">
-    <button id="rotate" type="button">Rotate</button>
     <button id="show" type="button">Show sign</button>
   </div>
 
@@ -149,10 +148,6 @@
   }
 
   document.getElementById('show').addEventListener('click', showSign);
-  document.getElementById('rotate').addEventListener('click', function () {
-    document.body.classList.toggle('rotated');
-    fitName();
-  });
   document.getElementById('sign').addEventListener('click', function () {
     if (document.body.classList.contains('showing')) {
       document.body.classList.remove('showing');
