@@ -54,8 +54,8 @@
     font-size: 18px; font-weight: 700; padding: 15px 22px;
     border-radius: 12px; border: 0; background: #fff; color: #000;
   }
-  body.showing #controls { opacity: .07; }
-  body.showing #controls:hover, body.showing #controls:focus-within { opacity: 1; }
+  body.showing #controls { opacity: 0; pointer-events: none; }
+  body.showing { padding-bottom: 24px; }
   #sign { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
   body.rotated #sign {
     position: fixed; top: 50%; left: 50%;
@@ -66,6 +66,9 @@
   body.rotated .wordmark { font-size: clamp(13px, 2.4vh, 26px); }
   body.rotated .line { width: min(320px, 45vh); margin: clamp(14px, 4vw, 40px) auto; }
   body.rotated .welcome { margin-top: clamp(14px, 4vw, 40px); font-size: clamp(14px, 2.6vh, 30px); }
+  body.showing.rotated .logo { height: min(24vw, 240px); }
+  body.showing.rotated .line { margin: clamp(10px, 2.5vw, 28px) auto; }
+  body.showing.rotated .welcome { margin-top: clamp(10px, 2.5vw, 28px); }
   #rotate { background: #222 !important; color: #fff !important; border: 1px solid #555 !important; }
 </style>
 </head>
@@ -92,8 +95,13 @@
     var rotated = document.body.classList.contains('rotated');
     var effW = rotated ? window.innerHeight : window.innerWidth;
     var effH = rotated ? window.innerWidth : window.innerHeight;
-    var size = Math.min(effW * 0.18, effH * 0.30);
+    var showing = document.body.classList.contains('showing');
+    var size = Math.min(effW * 0.18, effH * (showing ? 0.40 : 0.30));
     nameEl.style.fontSize = size + 'px';
+    while (nameEl.scrollWidth < effW * 0.90 && size < effH * (showing ? 0.42 : 0.32)) {
+      size += 4;
+      nameEl.style.fontSize = size + 'px';
+    }
     while (nameEl.scrollWidth > effW * 0.96 && size > 24) {
       size -= 4;
       nameEl.style.fontSize = size + 'px';
@@ -118,6 +126,12 @@
   document.getElementById('rotate').addEventListener('click', function () {
     document.body.classList.toggle('rotated');
     fitName();
+  });
+  document.getElementById('sign').addEventListener('click', function () {
+    if (document.body.classList.contains('showing')) {
+      document.body.classList.remove('showing');
+      fitName();
+    }
   });
   input.addEventListener('keydown', function (e) { if (e.key === 'Enter') showSign(); });
   window.addEventListener('resize', fitName);
