@@ -616,6 +616,7 @@ footer a{color:#d8d2c7}
   <button onclick="showScreen('booking'); document.getElementById('navMenu').hidden=true">Booking</button>
   <button onclick="showScreen('faqScreen'); document.getElementById('navMenu').hidden=true">FAQ</button>
   <button onclick="showScreen('partnerships'); document.getElementById('navMenu').hidden=true">Partnerships</button>
+  <button onclick="showScreen('reviews'); document.getElementById('navMenu').hidden=true">Reviews</button>
   <button onclick="showScreen('account'); document.getElementById('navMenu').hidden=true">Account</button>
 </div>
   <style>
@@ -658,6 +659,7 @@ footer a{color:#d8d2c7}
 <button onclick="showScreen('chauffeur')">Chauffeur</button>
 <button onclick="showScreen('booking')">Booking</button>
 <button onclick="showScreen('partnerships')">Partnerships</button>
+<button onclick="showScreen('reviews')">Reviews</button>
 <button onclick="showScreen('faqScreen')">FAQ</button>
 <a class="desk-call" href="tel:+13235532021">+1 (323) 553-2021</a>
 </nav>
@@ -1687,6 +1689,50 @@ function partnerApply(type){var sel=document.getElementById('partnerType');if(se
 <button class="outline" onclick="showScreen('vehicles')" style="margin-top:14px">See Cars &amp; Prices →</button>
 </div></div>
 
+<!-- REVIEWS (private review form) -->
+<div class="screen" id="reviews"><button class="back-btn" onclick="showScreen('home')">← Back</button><div class="content">
+<div class="eyebrow">CLIENT REVIEWS</div>
+<h2>How was<br><span style="color:#e8bb75">your experience?</span></h2>
+<p class="muted">Thank you for choosing A Transportation. Your review goes privately to Armando Nero, Founder &amp; CEO — it is not published automatically. With your permission, we may share your first name and words on our website.</p>
+<style>
+.star-row{display:flex;gap:6px;direction:rtl;justify-content:flex-end}
+.star-row input{position:absolute;opacity:0;width:1px;height:1px}
+.star-row label{font-size:40px;line-height:1;color:#4a4a4a;cursor:pointer;padding:2px}
+.star-row label:hover,.star-row label:hover~label,.star-row input:checked~label{color:#e8bb75}
+.star-row input:focus-visible+label{outline:2px solid #e8bb75;outline-offset:2px}
+#reviewForm textarea{width:100%;box-sizing:border-box;background:#161618;border:1px solid rgba(201,163,92,.28);border-radius:10px;color:#f7f3ec;padding:12px;font:inherit;min-height:110px}
+</style>
+<form id="reviewForm" action="https://formspree.io/f/mwllabjn" method="POST" style="text-align:left;margin-top:18px">
+<input type="hidden" name="_subject" value="Private client review — A Transportation website">
+<input type="hidden" name="form_type" value="Private review">
+<div class="field"><label>Your rating</label>
+<div class="star-row" role="radiogroup" aria-label="Star rating">
+<input type="radio" id="star5" name="rating" value="5 stars" required><label for="star5" aria-label="5 stars">★</label>
+<input type="radio" id="star4" name="rating" value="4 stars"><label for="star4" aria-label="4 stars">★</label>
+<input type="radio" id="star3" name="rating" value="3 stars"><label for="star3" aria-label="3 stars">★</label>
+<input type="radio" id="star2" name="rating" value="2 stars"><label for="star2" aria-label="2 stars">★</label>
+<input type="radio" id="star1" name="rating" value="1 star"><label for="star1" aria-label="1 star">★</label>
+</div></div>
+<div class="field"><label>Your name</label><input name="name" required autocomplete="name" placeholder="Full name"></div>
+<div class="field"><label>Service</label>
+<select name="service" required>
+<option value="">Choose one</option>
+<option>Chauffeur</option>
+<option>Luxury rental</option>
+<option>Private flight</option>
+<option>Other</option>
+</select></div>
+<div class="field"><label>Your review</label><textarea name="review" required placeholder="Tell us about your experience"></textarea></div>
+<div class="field"><label style="display:flex;gap:10px;align-items:flex-start;justify-content:flex-start;text-align:left;font-weight:normal;text-transform:none;letter-spacing:normal;font-size:13px"><input type="checkbox" name="publish_permission" value="Yes — may publish first name and review" style="margin-top:3px;width:auto;flex:none"> You may publish my first name and review on the A Transportation website.</label></div>
+<button class="gold" type="submit" style="width:100%">Send Review</button>
+<p id="reviewStatus" role="status" style="display:none;margin-top:14px;text-align:center"></p>
+<p class="muted" style="font-size:11px;text-align:center;margin-top:10px">Private review — sent only to A Transportation. Nothing is posted without your permission.</p>
+</form>
+<script>
+(function(){var f=document.getElementById('reviewForm');if(!f)return;f.addEventListener('submit',function(e){e.preventDefault();var b=f.querySelector('button[type=submit]'),st=document.getElementById('reviewStatus');b.disabled=true;b.textContent='Sending...';fetch(f.action,{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}}).then(function(r){if(!r.ok)throw new Error('send failed');f.reset();st.style.display='block';st.style.color='#c9a45c';st.textContent='Thank you. Your review was received — we appreciate you.';b.textContent='Review Sent';}).catch(function(){st.style.display='block';st.style.color='#fff';st.textContent='Something went wrong. Please email info@a-transportation.us or call (323) 553-2021.';b.disabled=false;b.textContent='Send Review';});});})();
+</script>
+</div></div>
+
 <!-- ACCOUNT -->
 <div class="screen" id="account">
 <div class="content">
@@ -1717,7 +1763,7 @@ function partnerApply(type){var sel=document.getElementById('partnerType');if(se
 </div>
 <div class="foot-cols">
 <div><h4>WHERE WE SERVE</h4><p>Chauffeur: Beverly Hills / Los Angeles, San Francisco<br>Luxury Rentals: Los Angeles, Miami</p></div>
-<div><h4>EXPLORE</h4><p><a href="#" onclick="showScreen('vehicles');return false;">Our Vehicles</a><br><a href="#" onclick="showScreen('booking');return false;">Request availability</a><br><a href="#" onclick="showScreen('chauffeur');return false;">Chauffeur</a><br><a href="#" onclick="showScreen('faqScreen');return false;">Good to Know / FAQ</a><br><a href="#" onclick="showScreen('partnerships');return false;">Partnerships</a><br><a href="#" onclick="showScreen('home');document.getElementById('story').scrollIntoView();return false;">Our Story</a></p></div>
+<div><h4>EXPLORE</h4><p><a href="#" onclick="showScreen('vehicles');return false;">Our Vehicles</a><br><a href="#" onclick="showScreen('booking');return false;">Request availability</a><br><a href="#" onclick="showScreen('chauffeur');return false;">Chauffeur</a><br><a href="#" onclick="showScreen('faqScreen');return false;">Good to Know / FAQ</a><br><a href="#" onclick="showScreen('partnerships');return false;">Partnerships</a><br><a href="#" onclick="showScreen('reviews');return false;">Leave a Review</a><br><a href="#" onclick="showScreen('home');document.getElementById('story').scrollIntoView();return false;">Our Story</a></p></div>
 <div><h4>CONTACT</h4><p><a href="https://wa.me/13235532021" target="_blank" rel="noopener">Chat on WhatsApp</a><br><a href="mailto:info@a-transportation.us">Email us</a><br><a href="tel:+13235532021">Call us</a></p></div>
 </div>
 <hr class="foot-div">
