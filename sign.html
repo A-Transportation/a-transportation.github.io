@@ -71,6 +71,20 @@
   body.showing.rotated .line { margin: clamp(10px, 2.5vw, 28px) auto; }
   body.showing.rotated .welcome { margin-top: clamp(10px, 2.5vw, 28px); }
   #rotate { background: #222 !important; color: #fff !important; border: 1px solid #555 !important; }
+  body.showing { padding: 8px 16px; }
+  body.showing .logo { height: min(22vh, 200px); }
+  body.showing.rotated .logo { height: min(18vw, 200px); }
+  body.showing .line { margin: clamp(10px, 2.5vh, 24px) auto; }
+  body.showing .welcome { margin-top: clamp(10px, 2.5vh, 24px); }
+  @media (orientation: landscape) {
+    body { padding: 8px 16px 84px; }
+    body.showing { padding: 8px 16px; }
+    .logo { height: min(20vh, 180px); }
+    body.showing .logo { height: min(18vh, 160px); }
+    .wordmark { font-size: clamp(11px, 2vh, 20px); }
+    .line { margin: clamp(8px, 2vh, 20px) auto; }
+    .welcome { margin-top: clamp(8px, 2vh, 20px); font-size: clamp(12px, 2.2vh, 22px); }
+  }
 </style>
 </head>
 <body>
@@ -108,9 +122,9 @@
     var effW = rotated ? vp.h : vp.w;
     var effH = rotated ? vp.w : vp.h;
     var showing = document.body.classList.contains('showing');
-    var size = Math.min(effW * 0.16, effH * (showing ? 0.36 : 0.27));
+    var size = Math.min(effW * 0.14, effH * (showing ? 0.30 : 0.24));
     nameEl.style.fontSize = size + 'px';
-    while (nameEl.scrollWidth < effW * 0.84 && size < effH * (showing ? 0.38 : 0.29)) {
+    while (nameEl.scrollWidth < effW * 0.78 && size < effH * (showing ? 0.32 : 0.26)) {
       size += 4;
       nameEl.style.fontSize = size + 'px';
     }
